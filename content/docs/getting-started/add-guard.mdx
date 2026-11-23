@@ -1,0 +1,49 @@
+---
+title: Add Guard
+description: Invite Guard to your server and put its role where it can protect you.
+---
+
+<Steps>
+<Step>
+
+### Invite the bot
+
+Use the **Add to Discord** button on the home page. You need **Manage Server** in the server you add it to.
+
+The invite asks for **Administrator**. Anti-nuke needs it to contain a rogue admin and to restore what they deleted.
+If you'd rather not, untick it on Discord's invite screen and give Guard the
+[individual permissions](/guide/getting-started/permissions) instead. Each feature's page in `/settings` tells you
+what's missing.
+
+</Step>
+<Step>
+
+### Move Guard's role to the top
+
+Discord only lets a bot act on members whose highest role is below its own. Drag Guard's role above every staff role
+in **Server Settings → Roles**.
+
+![Guard's role at the top of the role list, above Admin, Moderator, Member and @everyone](/brand/guide/role-position.svg)
+
+<Callout type="warn">
+  Members with a role above Guard's can't be timed out, kicked, banned or contained by anti-nuke.
+</Callout>
+
+</Step>
+<Step>
+
+### Run Quick Setup
+
+Run `/settings` and press **Quick Setup**. Pick a log channel and Guard turns on its core protection in one step. See
+[Quick Setup](/guide/getting-started/quick-setup).
+
+</Step>
+<Step>
+
+### Tune it
+
+Open each feature from the `/settings` home page. The [Protection](/guide/protection/automod) and
+[Moderation](/guide/moderation/cases) docs explain every option.
+
+</Step>
+</Steps>

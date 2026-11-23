@@ -1,0 +1,27 @@
+---
+title: Quick Setup
+description: Turn on Guard's core protection with one log channel.
+---
+
+Quick Setup is on the `/settings` home page. It walks through a few steps, then turns on:
+
+| Feature | What it does |
+| --- | --- |
+| [AutoMod](/guide/protection/automod) | Starts from presets for spam, scam links, invites and more |
+| [Honeypot](/guide/protection/honeypot) | Creates a trap channel at the top of the channel list |
+| [Anti-Raid](/guide/protection/anti-raid) | Watches joins and closes the server during a raid |
+| [Anti-Nuke](/guide/protection/anti-nuke) | Contains rogue admins and bots (server owner only) |
+| [Reports](/guide/moderation/reports) | Lets members report messages and users to your staff |
+
+Every feature it turns on logs to the channel you pick.
+
+## What it won't do
+
+- **Touch what's already on.** Features that are already on keep their log channel, unless you ask to move it.
+  Running Quick Setup again changes nothing.
+- **Turn on anti-nuke for anyone but the owner.** Anti-nuke is [owner-only](/guide/protection/anti-nuke). When an admin
+  runs Quick Setup, it's skipped and left as it is.
+- **Turn on what Guard can't do.** Features Guard doesn't have the permissions for are skipped, with a link to their
+  page so you can fix it.
+
+You need **Manage Server** to run it, and the log channel must be in your server.

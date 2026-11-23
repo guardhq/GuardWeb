@@ -1,0 +1,36 @@
+---
+title: Permissions
+description: What Guard needs, and why.
+---
+
+Giving Guard **Administrator** and putting its role at the top is the simplest setup, and what
+[anti-nuke](/guide/protection/anti-nuke) needs. If you'd rather give individual permissions, this is what each one is
+for:
+
+| Permission | Used for |
+| --- | --- |
+| **Manage Server** | Receiving Discord AutoMod events, reading audit logs, pausing invites during raids, Quick Setup |
+| **View Audit Log** | Anti-nuke, and knowing who did what in audit logs |
+| **Manage Webhooks** | Posting logs |
+| **Manage Channels** | Locking channels, trap channels, verification, restores |
+| **Manage Roles** | Verification roles, quarantine, temp roles, restores |
+| **Manage Messages** | Deleting messages for AutoMod, the honeypot and purges |
+| **Read Message History** | Purges, including `/purgeall`'s search |
+| **Moderate Members** | Timeouts |
+| **Kick Members** & **Ban Members** | Kicks, bans and soft bans |
+| **Manage Threads** | Keeping trap threads open |
+| **Manage Nicknames** | Name filters and screening |
+| **Create Invite** | The honeypot's single-use rejoin invites, and accepted appeals |
+
+<Callout type="warn" title="Role position">
+  Permissions aren't enough on their own: Guard can only act on members, and hand out roles, below its highest role.
+  Members with roles above Guard's can't be contained by anti-nuke.
+</Callout>
+
+## Channels hidden from Guard
+
+From November 16, 2026, Discord hides the channels a bot can't view. Guard:
+
+- doesn't log changes in channels it can't see, and posts **Channel Hidden from Guard** when it loses access
+- refuses to lock, or make a trap of, a channel it can't see
+- never saves the permissions of a hidden channel as what an unlock restores

@@ -1,0 +1,25 @@
+---
+title: Backups
+description: Export every setting to a file, and restore it here or in another server.
+---
+
+`/settings` → Server → **Backup & Restore** exports every feature's settings and your AutoMod rules as a JSON file.
+
+## Restoring
+
+Upload a backup and Guard shows what will change before anything is applied. Everything is then written at once: it
+all succeeds or nothing changes.
+
+Restoring in **another server** works too. Guard leaves out:
+
+- roles and channels that don't exist there
+- roles that you (or Guard) can't hand out
+
+<Callout title="Anti-nuke isn't backed up">
+  Anti-nuke settings are owner-only. A restore would be a way around that, so they're never in a backup.
+</Callout>
+
+## Snapshots are different
+
+Backups hold **Guard's settings**. To restore your server's **roles and channels** after an attack, see
+[anti-nuke snapshots](/guide/protection/anti-nuke#snapshots).

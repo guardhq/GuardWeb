@@ -1,0 +1,45 @@
+---
+title: Guard Network
+description: Opt-in sharing of honeypot catches, so a scam wave caught in one server is blocked in the others.
+---
+
+When your server shares its honeypot catches, the links, invites and files of caught accounts are reported to a
+shared store. When servers of **two different owners** report the same thing within a day, it's flagged for every
+server using the network.
+
+Turn sharing on in `/settings` → Honeypot → **Share with the Guard Network**.
+
+![Two servers with different owners catch the same scam, it is flagged for every server, and it expires after 24 hours](/brand/guide/guard-network.svg)
+
+## Safeguards
+
+- An indicator only becomes active once servers of **two different owners** reported it within a day.
+- Reports are limited per server and per hour.
+- Reporting servers must have **50+ members** and have had Guard for **3 days**.
+- Popular sites are never flagged.
+- Text is only matched when it's 20+ characters long **and** the message also has a link or file.
+- Everything expires after **24 hours**.
+
+## Using it
+
+Servers use the network in two ways, whether or not they share their own catches.
+
+### Block the scams
+
+AutoMod's **Guard Network** rule blocks the flagged links and files. See [triggers](/guide/protection/automod-triggers).
+
+### Act on flagged accounts
+
+[Gatekeeper](/guide/protection/gatekeeper) → **Guard Network** acts on accounts that other servers' honeypots caught:
+alert, time them out until the flag is over, kick or ban.
+
+- It covers people joining, and optionally **Members Already Here**. Those are handled when the flag arrives, or when
+  they next write (before AutoMod runs, and their message is deleted).
+- **Servers Needed** sets how many servers must have caught an account, from 2 to 10.
+
+## Mistakes
+
+- **Wrong Catch** on a honeypot log takes that server's report back. Whatever is no longer reported by two owners
+  stops being flagged.
+- **Not a Scam** on a network alert makes that server leave the account alone for the day.
+- Once servers of two different owners say so (the same bar as flagging), the flag is revoked everywhere.

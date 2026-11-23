@@ -1,0 +1,12 @@
+{
+  "title": "Commands",
+  "icon": "SquareTerminal",
+  "pages": [
+    "index",
+    "member-actions",
+    "cases-and-lookups",
+    "channels-and-messages",
+    "protection-and-setup",
+    "context-menus"
+  ]
+}

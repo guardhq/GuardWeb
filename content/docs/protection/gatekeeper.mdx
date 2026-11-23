@@ -1,0 +1,42 @@
+---
+title: Gatekeeper & Screening
+description: Checks members when they join, for new accounts, ban evasion, impersonation and Guard Network flags.
+---
+
+Open it from `/settings` → Protection → **Gatekeeper**.
+
+Gatekeeper runs on every join, after [anti-raid](/guide/protection/anti-raid) and before
+[verification](/guide/protection/verification). Screening checks run again whenever a member's name or avatar changes.
+
+## Join checks
+
+| Check | Catches |
+| --- | --- |
+| **New Accounts** | Accounts younger than **Minimum Age** |
+| **No Avatar** | Accounts without a profile picture |
+| **Blocked Names** | Names containing one of your **Blocked Words** |
+
+These share one **Action** (and a **Role**, for actions that give one).
+
+## Screening
+
+Each screening check has its own action. By default it's an alert with **Ban**, **Kick**, **Timeout** and **Dismiss**
+buttons.
+
+### Ban evasion
+
+Needs **both** signals:
+
+- the same custom avatar or name as a banned account (from every ban in your server, whoever made it), **and**
+- an account created after that ban.
+
+### Staff impersonation
+
+Almost the name of a staff member or one of your **Protected Names**, or a staff member's avatar. Staff never match
+their own names. **Staff List** refreshes who counts as staff (see [staff levels](/guide/moderation/staff)).
+
+### Guard Network
+
+Accounts other servers' honeypots caught. Choose the action (alert, time out until the flag is over, kick or ban),
+whether to check **Members Already Here**, and how many **Servers Needed** (2 to 10). See
+[Guard Network](/guide/protection/guard-network).

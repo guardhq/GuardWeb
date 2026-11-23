@@ -1,0 +1,42 @@
+---
+title: Troubleshooting
+description: Quick answers when Guard doesn't do what you expected.
+---
+
+Every page in [`/settings`](/guide/getting-started/settings-panel) lists what that feature **can't** do with Guard's
+current permissions and role position. Start there: it usually names the fix.
+
+## Guard didn't act on someone
+
+- **Their role is above Guard's.** Guard can only act on members below its highest role. Move Guard's role up. See
+  [Add Guard](/guide/getting-started/add-guard).
+- **They're exempt.** Bots, the owner, staff and each feature's bypass roles are skipped. The honeypot never catches
+  bots, admins or bypass roles.
+- **A rule's scope or steps don't match.** Use `/automod test` to see what a message would do, without doing it.
+- **A feature is off.** Check its page in `/settings`, or run **Quick Setup** again.
+
+## I can't see Guard's commands
+
+Discord shows each command only to members with its permission. Server admins can change this in **Server Settings →
+Integrations**. See the [command list](/guide/commands) for each command's permission.
+
+## Logs aren't showing up
+
+- Guard needs **Manage Webhooks** in the log channel, and must be able to see it. Discord hides channels a bot can't
+  view, and Guard posts **Channel Hidden from Guard** when it loses access. See
+  [Permissions](/guide/getting-started/permissions#channels-hidden-from-guard).
+- Check the [audit log](/guide/logging/audit-logs) categories you turned on.
+
+## Members say they got no DM
+
+[Member DMs](/guide/moderation/cases#member-dms) are off by default, bots are never DMed, and members with closed DMs
+can't be reached.
+
+## Anti-nuke didn't contain someone
+
+Anti-nuke can't contain members whose roles are above Guard's, and it is owner-only to change. Read
+[Anti-Nuke](/guide/protection/anti-nuke#limits).
+
+## Still stuck
+
+Ask in Guard's support server, linked in the site footer, and say which feature and what you expected.

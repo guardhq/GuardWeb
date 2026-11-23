@@ -1,0 +1,14 @@
+{
+  "title": "Moderation",
+  "icon": "Gavel",
+  "pages": [
+    "cases",
+    "staff",
+    "reports",
+    "appeals",
+    "watchlist",
+    "mass-actions",
+    "ban-sync",
+    "auto-slowmode"
+  ]
+}

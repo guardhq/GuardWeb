@@ -1,0 +1,54 @@
+---
+title: Honeypot
+description: Trap channels that catch hacked accounts on their first message.
+---
+
+Most scam waves in Discord come from real members whose accounts were stolen. The thief runs a script that posts the
+same scam in every channel it can reach.
+
+The honeypot is a **trap channel** at the top of the channel list, with a warning not to post there. Anyone who posts
+in it, or who posts the same message with a link, invite or file in several channels at once, is treated as a hacked
+account.
+
+## What happens to a caught account
+
+<Steps>
+<Step>Their messages are deleted, across every channel.</Step>
+<Step>They get a DM with steps to secure their account, and a single-use invite to rejoin.</Step>
+<Step>They're **soft-banned** by default: banned (deleting their last hour of messages) and unbanned right away.</Step>
+<Step>A second cleanup pass runs a little later, for messages that arrived late.</Step>
+<Step>The catch is logged, and counted on the trap's warning message.</Step>
+</Steps>
+
+An account caught again within a day is banned.
+
+**Never caught:** bots, the server owner, admins, bypass roles, and staff (optional, with **Ignore Mods**).
+
+## Settings
+
+Open it from `/settings` → Protection → **Honeypot**.
+
+| Setting | |
+| --- | --- |
+| **Trap Channels** | The channels that are traps |
+| **Action** | What to do with a caught account (soft ban by default) |
+| **Delete Messages** | How far back to delete their messages |
+| **Timeout Duration** | When the action is a timeout |
+| **DM Them** / **Add a Rejoin Invite** | The recovery DM and its single-use invite |
+| **Share with the Guard Network** | See [Guard Network](/guide/protection/guard-network) |
+| **Trap Warning** | Extra text on the warning message, the catch counter, and **Send a Test** |
+| **Spam Across Channels** | Also catch the same message in several channels: **Channels**, **Within** |
+| **Trap Roles** | Roles only bots would pick (below) |
+| **Exceptions** | **Ignore Mods** and **Bypass Roles** |
+
+## More traps
+
+- **Trap threads**: a thread or forum post can be a trap too. Guard keeps it open, so it stays listed.
+- **Trap roles**: a role only bots pick, added to Onboarding or a role menu ("Don't pick this"). Whoever picks it is
+  caught. Guard reads the audit log to tell a member picking it (or a role-menu bot giving it) apart from a moderator
+  giving it, which never counts.
+
+## Wrong catches
+
+If someone was caught by mistake, press **Wrong Catch** on the honeypot log. When the catch was shared with the
+Guard Network, that takes the report back.

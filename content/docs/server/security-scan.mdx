@@ -1,0 +1,27 @@
+---
+title: Security Scan
+description: Score your server and fix risky settings in one click.
+---
+
+`/security` scans your server and gives it a score out of 100. Each critical finding takes 15 points off, and each
+warning 5.
+
+## What it checks
+
+- **@everyone and broad roles**: dangerous permissions on @everyone, and on roles most members have (verified roles
+  included).
+- **Channels**: channel overwrites that give @everyone risky permissions (like Manage Webhooks or Mention Everyone),
+  and how many webhooks you have.
+- **Admins**: how many bots and members have Administrator (Guard and the owner aren't counted).
+- **Role hierarchy**: dangerous roles above Guard's, which it couldn't act on.
+- **Guard's permissions**: what's missing, only for features you have on.
+- **Server safety settings**: verification level, explicit media filter, 2FA for moderators, and default notifications.
+- **Protection**: each protection feature that's off, with a link to its settings.
+
+## Fixes
+
+Some findings have a fix button: **Fix @everyone**, **Fix Channels**, **Raise Verification**, **Filter Media** and
+**Mentions Only**.
+
+- Only fixes both you and Guard have the permissions for are shown.
+- Permissions are checked again before a fix runs, and who ran it is logged.

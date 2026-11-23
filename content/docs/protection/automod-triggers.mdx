@@ -1,0 +1,73 @@
+---
+title: AutoMod Triggers
+description: Every trigger an AutoMod rule can use.
+---
+
+Each trigger has a preset rule of the same name you can start from.
+
+## Spam
+
+| Trigger | Catches |
+| --- | --- |
+| **Message Spam** | Counts messages. Set how many is too many in the steps |
+| **Repeated Messages** | The same or a very similar message as one of their last few |
+| **Spam Across Channels** | The same message posted in a bunch of channels at once, like hacked accounts do |
+| **Mass Mentions** | Counts every mention, like 10 mentions within 30 seconds |
+| **Emoji Spam** | Counts every emoji in a message |
+| **Sticker Spam** | Counts stickers |
+| **Thread Spam** | Counts new threads and forum posts. Delete removes the threads |
+| **Voice Hopping** | Counts each time they join, leave or switch voice channels on their own |
+| **Soundboard Spam** | Counts soundboard sounds played in voice |
+
+## Content
+
+| Trigger | Catches |
+| --- | --- |
+| **Blocked Words** | Words and patterns from your list (see below) |
+| **Excessive Caps** | Messages mostly in capital letters |
+| **Walls of Text** | Messages with too many lines or characters |
+| **Zalgo Text** | Glitchy text made of stacked marks, like z̸̢a̶l̷g̶o̴ |
+| **Copypastas** | Well known copypastas |
+| **Polls** | Messages that are polls |
+| **Media Channel** | Messages without a file. Pick the channels in the rule's scope |
+
+### Blocked Words syntax
+
+One entry per line:
+
+| Entry | Matches |
+| --- | --- |
+| `word` | The whole word |
+| `*part*` | Anywhere, even inside other words |
+| `/pattern/` | A regular expression |
+
+Regular expressions run on **RE2**, so no pattern can freeze the bot. You can also upload a `.txt` file, one entry
+per line. It replaces the list.
+
+## Links & scams
+
+| Trigger | Catches |
+| --- | --- |
+| **Links** | **Blocklist**: links to the domains you list. **Allowlist**: links to every domain you didn't list |
+| **Discord Invites** | Invites to other servers. Invites to this server are always fine, and you can allow other servers by ID |
+| **Scam Links** | Phishing sites, fake Steam and Discord links, disguised links, fake file names and free Nitro or crypto scams |
+| **Scam Images** | QR codes that log into Discord or lead to scam sites (or any QR code), and scam images other servers caught today |
+| **Files** | Blocked file types, types you didn't allow, or too many files at once |
+| **Guard Network** | Links, invites and files that hacked accounts posted in other servers' honeypots today. See [Guard Network](/guide/protection/guard-network) |
+
+### How Scam Links works
+
+Besides its own patterns, Scam Links catches **disguised links** (text showing one address while opening another)
+and file names turned around with direction-override characters (`invoice‮fdp.exe`). Two more checks are on by
+default, and each rule can turn them off:
+
+- **Known Phishing Sites**: the public phishing and malware lists from FishFish, updated every hour. If FishFish is
+  down, the last list is kept.
+- **Follow Short Links**: for bit.ly and about 30 other shorteners, Guard reads where the link redirects. It only
+  follows redirects to other shorteners and never opens the destination site. Results are cached for an hour.
+
+## Discord
+
+| Trigger | Catches |
+| --- | --- |
+| **Discord AutoMod Rule** | Runs the steps when one of your Discord AutoMod rules goes off |

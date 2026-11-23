@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="344" viewBox="0 0 420 344" font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+  <rect width="420" height="344" rx="20" fill="#16161e"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#8d93f7"/></marker></defs>
+  <text x="24" y="44" font-size="13" font-weight="600" letter-spacing=".5" fill="#9596ab">ONE RULE, THREE STEPS</text>
+  <rect x="24" y="62" width="372" height="62" rx="12" fill="#22233a" stroke="#3c45d1" stroke-width="1.5"/>
+  <rect x="34" y="72" width="4" height="42" rx="2" fill="#fdab5f"/>
+  <text x="46" y="90" font-size="15" font-weight="700" fill="#ededf7" text-anchor="start">At least 2 within 30 seconds</text>
+  <text x="46" y="113" font-size="13.5" font-weight="400" fill="#9596ab" text-anchor="start">Delete the messages · Warn</text>
+  <line x1="210.0" y1="126" x2="210.0" y2="142" stroke="#8d93f7" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="24" y="146" width="372" height="62" rx="12" fill="#22233a" stroke="#3c45d1" stroke-width="1.5"/>
+  <rect x="34" y="156" width="4" height="42" rx="2" fill="#fe6649"/>
+  <text x="46" y="174" font-size="15" font-weight="700" fill="#ededf7" text-anchor="start">Reaching 4 within 10 minutes</text>
+  <text x="46" y="197" font-size="13.5" font-weight="400" fill="#9596ab" text-anchor="start">Delete · Timeout 10 minutes · Alert</text>
+  <line x1="210.0" y1="210" x2="210.0" y2="226" stroke="#8d93f7" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="24" y="230" width="372" height="62" rx="12" fill="#22233a" stroke="#3c45d1" stroke-width="1.5"/>
+  <rect x="34" y="240" width="4" height="42" rx="2" fill="#fe3d50"/>
+  <text x="46" y="258" font-size="15" font-weight="700" fill="#ededf7" text-anchor="start">Reaching 6 within 1 hour</text>
+  <text x="46" y="281" font-size="13.5" font-weight="400" fill="#9596ab" text-anchor="start">Ban · Alert</text>
+  <text x="24" y="326" font-size="13.5" font-weight="400" fill="#9596ab" text-anchor="start">Hits are counted per member, per rule.</text>
+
+</svg>

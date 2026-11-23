@@ -1,0 +1,76 @@
+---
+title: Cases & Actions
+description: Every moderation action is a case. Punishments, DMs, defaults, quarantine and locking.
+---
+
+Every action Guard takes, from a command, an AutoMod rule or an alert button, becomes a **case**: who did what to
+whom, when, why, and for how long.
+
+- `/case` shows, edits or deletes one case.
+- `/cases` lists a member's (or a moderator's) cases, and `/cases export:CSV` downloads up to 5,000 matching cases as a
+  spreadsheet. No cell can run as a formula.
+- `/user info` shows a member's account, their cases, their flags (Guard Network, raids, verification, timeout) and
+  whether AutoMod treats them as a new member. Only you see it.
+
+Moderation settings are in `/settings` → Moderation → **Moderation**.
+
+## Punishments
+
+Punishments escalate warnings automatically: _"at 3 warns, time out for 1 hour"_, _"at 5, ban"_.
+
+- Count **permanent warns**, **temporary warns**, or **all warns**.
+- Act with a kick, ban, soft ban, temporary ban, timeout, or by adding or removing a role.
+
+## Saved reasons
+
+Save the reasons your staff use most. They're offered as suggestions in the `reason` option of every moderation
+command.
+
+## Member DMs
+
+With **Member DMs** on, members get a DM when they're warned, timed out, kicked or banned. **Show the Moderator**
+includes who did it, and **Appeal Link** adds a link to your own appeal form (or use Guard's
+[ban appeals](/guide/moderation/appeals)).
+
+## Action defaults
+
+**Action Defaults** set the reason, audit log reason, duration and message deletion each action uses when a
+moderator leaves them out. They're grouped into **Warnings**, **Timeouts**, **Removals** and **Quarantine**, including
+the undo actions (unwarn, unmute, unban, unquarantine).
+
+## Quarantine
+
+`/quarantine` takes a member's roles away and gives them the **Quarantine Role**, so they can only see the
+**Quarantine Channel**. **Hide Channels** sets up the permissions for you.
+
+- Guard saves the roles it takes **before** taking them. Roles managed by apps are kept.
+- `/unquarantine` gives back the roles that still exist and that the moderator could give. Risky roles only come back
+  when the moderator has those permissions themselves.
+- A timed quarantine expires on its own.
+- A quarantined member who leaves and rejoins gets the quarantine role back, unless it ran out. Onboarding roles are
+  taken off them for a while after they join.
+
+## Channel locking
+
+`/lock` and `/unlock` lock one channel. `/lockall` and `/unlockall` lock every channel in **Channels**.
+
+- **Who Gets Locked**: **Only the roles below**, or **Everyone except the roles below**.
+- **Require a Reason** makes moderators give one.
+- Unlocking restores the permissions the channel had before.
+
+## Temporary actions
+
+- `/ban` with a duration is a temporary ban.
+- `/temprole` gives a role for a while.
+- `/channelmute` stops a member writing, reacting and speaking in one channel for a while, keeping their other
+  permissions there. A mute someone changed by hand in the meantime is left alone.
+
+All of these are undone by scheduled jobs that survive restarts and downtime.
+
+## Purging
+
+- `/purge` deletes messages in one channel.
+- `/purgeall` uses Discord's message search to delete, **in every channel**, a member's messages or every copy of a
+  link or some words. It goes up to 14 days back and 1,000 messages at a time, only in channels the moderator can see.
+  Without a member, messages from bots and webhooks are left alone, so Guard's alerts and logs survive. It logs one
+  entry with a transcript.

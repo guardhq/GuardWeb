@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="344" viewBox="0 0 420 344" font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+  <rect width="420" height="344" rx="20" fill="#16161e"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#8d93f7"/></marker></defs>
+  <text x="24" y="44" font-size="13" font-weight="600" letter-spacing=".5" fill="#9596ab">A RAID, MINUTE BY MINUTE</text>
+  <rect x="69.66666666666667" y="70" width="296.6666666666667" height="150" rx="6" fill="#3c45d1" fill-opacity=".22"/>
+  <text x="77.66666666666667" y="88" font-size="13" font-weight="700" fill="#8d93f7" text-anchor="start">Raid mode on</text>
+  <line x1="40" y1="145.0" x2="396" y2="145.0" stroke="#fdab5f" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="396" y="139.0" font-size="12" font-weight="600" fill="#fdab5f" text-anchor="end">8 joins a minute</text>
+  <rect x="41.0" y="210.625" width="7.888888888888889" height="9.375" rx="1.5" fill="#6b6d86"/>
+  <rect x="60.77777777777778" y="201.25" width="7.888888888888889" height="18.75" rx="1.5" fill="#6b6d86"/>
+  <rect x="70.66666666666667" y="135.625" width="7.888888888888889" height="84.375" rx="1.5" fill="#fe3d50"/>
+  <rect x="80.55555555555556" y="88.75" width="7.888888888888889" height="131.25" rx="1.5" fill="#fe3d50"/>
+  <rect x="90.44444444444444" y="163.75" width="7.888888888888889" height="56.25" rx="1.5" fill="#6b6d86"/>
+  <rect x="100.33333333333334" y="210.625" width="7.888888888888889" height="9.375" rx="1.5" fill="#6b6d86"/>
+  <rect x="179.44444444444446" y="210.625" width="7.888888888888889" height="9.375" rx="1.5" fill="#6b6d86"/>
+  <rect x="367.33333333333337" y="210.625" width="7.888888888888889" height="9.375" rx="1.5" fill="#6b6d86"/>
+  <line x1="40" y1="220" x2="396" y2="220" stroke="#3a3b4a" stroke-width="1.5"/>
+  <text x="40.0" y="240" font-size="12" font-weight="400" fill="#9596ab" text-anchor="start">0 min</text>
+  <text x="138.88888888888889" y="240" font-size="12" font-weight="400" fill="#9596ab" text-anchor="middle">10 min</text>
+  <text x="237.77777777777777" y="240" font-size="12" font-weight="400" fill="#9596ab" text-anchor="middle">20 min</text>
+  <text x="336.6666666666667" y="240" font-size="12" font-weight="400" fill="#9596ab" text-anchor="middle">30 min</text>
+  <text x="24" y="270" font-size="13.5" font-weight="400" fill="#9596ab" text-anchor="start">Starts at the first minute over the line.</text>
+  <text x="24" y="290" font-size="13.5" font-weight="400" fill="#9596ab" text-anchor="start">Ends 10 minutes after the last raid join,</text>
+  <text x="24" y="310" font-size="13.5" font-weight="400" fill="#9596ab" text-anchor="start">and lasts 30 minutes at least.</text>
+
+</svg>

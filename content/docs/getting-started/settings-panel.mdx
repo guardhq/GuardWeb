@@ -1,0 +1,36 @@
+---
+title: The Settings Panel
+description: Every Guard setting lives in /settings, right inside Discord.
+---
+
+Run `/settings` to open the panel. It's only shown to you, unless you pick **Everyone** in the command's option.
+Opening it needs **Manage Server**.
+
+## Categories
+
+The home page has four categories. A menu opens each:
+
+| Category | Sections |
+| --- | --- |
+| **Protection** | AutoMod, Honeypot, Gatekeeper, Anti-Raid, Verification, Anti-Nuke |
+| **Moderation** | Moderation (staff, punishments, DMs, defaults, quarantine, locking), Reports, Ban Appeals, Watchlist, Ban Sync, Auto Slowmode |
+| **Logging** | Audit Logs |
+| **Server** | Weekly Digest, Backup & Restore |
+
+## How pages work
+
+- Each page shows a section per setting, with buttons, menus and pop-up forms to change it. Changes are saved as soon
+  as you make them.
+- **Back**, **Home** and **Close** are at the bottom of every page.
+- Pages warn you about anything the feature can't do with Guard's current permissions and role position.
+- A panel closes after 14 minutes without use. A form you submit after that is still applied. Run `/settings` again
+  to keep going.
+
+## Owner-only settings
+
+Some settings are **owner-only**: everyone with the panel can see them, but only the server owner can change them.
+Anti-nuke is one. A hacked admin account would turn it off first, so admins can't.
+
+## Panels from older versions
+
+A panel sent by Guard v1 answers "This panel is from an older version, run /settings again".

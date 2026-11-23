@@ -1,0 +1,43 @@
+---
+title: Audit Logs
+description: Detailed logs of what happens in your server, sent where you want them.
+---
+
+Open it from `/settings` → Logging → **Audit Logs**. Each category can log to its own channel or thread, and each
+event can be turned on or off.
+
+## Categories
+
+| Category | Events |
+| --- | --- |
+| **Channels** | Create, update, delete, permissions update |
+| **Expressions** | Emoji and sticker create, update, delete |
+| **Invites** | Create, delete |
+| **Members** | Join, leave, update (names, avatars), roles update |
+| **Messages** | Edit, delete, bulk delete, pin, unpin |
+| **Moderation** | Warn, unwarn, kick, ban, unban, mute, unmute, quarantine, unquarantine |
+| **Roles** | Create, update, delete, permissions update |
+| **Events** | Scheduled event create, update, delete |
+| **Threads** | Create, update, delete |
+| **Server** | Server update, onboarding update |
+| **Stage** | Start, update, end |
+| **Voice** | Join, leave, move |
+| **Webhooks** | Webhook changes |
+
+## Style
+
+- **Analyst** logs have every detail: names, IDs and exact dates.
+- **Cozy** logs have just the essentials, short and easy to skim.
+
+Details can start with an emoji (the default), with branch lines, or with nothing at all.
+
+## Invite tracking
+
+Join logs say who invited the member and with which invite, including the vanity link and invites that got used up.
+The inviter also shows in [`/user info`](/guide/moderation/cases), and [anti-raid](/guide/protection/anti-raid) uses it
+to tell you which invite most raiders came from.
+
+## During floods
+
+While the server is flooded with joins (a [raid](/guide/protection/anti-raid)), join and leave logs become one summary
+a minute instead of one message each.

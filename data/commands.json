@@ -1,0 +1,2373 @@
+{
+  "meta": {
+    "source": "bot/src/commands/** (developers/ skipped), options resolved through src/modules/moderation/commands.ts (CommonOptions), src/modules/moderation/constants.ts, src/modules/massactions/index.ts and src/autocompleters/*",
+    "conventions": {
+      "memberPermissions": "Registered as the command's default member permission, so by default Discord only shows the command to members with it. Server admins can change this in Server Settings > Integrations.",
+      "staffAction": "Guard's own staff check run inside the command. A member passes if they have the Discord permission tied to that action, or if they hold a Guard mod/helper role that the server allowed to do that action. null means the command checks a Discord permission directly (or nothing).",
+      "visible": "Most moderation commands have a visible option. Yes, the default, posts the reply for everyone. No shows it only to you. /case show and /case update have their own visible option, which defaults to No.",
+      "reason": "Start typing to pick one of the server's saved reasons. Typing a saved reason's short name fills in the full reason. Left empty, the server's default reason for that action is used, and servers can require a reason. Up to 512 characters.",
+      "duration": "Write durations like 30m, 12h, 7d, 2w, 1mo or 1y, or combine them, like 2h 30m. 0, perm, permanent, forever and never mean permanent where that's allowed. The shortest is 1 minute and the longest is 10 years, unless a command says otherwise. Suggestions go from 1 minute to 4 weeks.",
+      "deletedays": "Shared 'deletedays' choices for /ban and /softban: Don't delete any (0), Last 24 hours (86400), Last 48 hours (172800), Last 3 days (259200), Last 4 days (345600), Last 5 days (432000), Last 6 days (518400), Last 7 days (604800). Values are seconds.",
+      "hourlyActionLimit": "Servers can set a per-moderator limit of bans and kicks per hour (off by default). The server owner and Administrators are exempt. When someone hits the limit, the owner gets a DM.",
+      "memberDMs": "Guard only DMs punished members when the server turned member DMs on (off by default). Bans also DM when ban appeals are on. Bots are never DMed.",
+      "contexts": "All commands work in servers only."
+    }
+  },
+  "categories": [
+    {
+      "id": "moderation",
+      "title": "Moderation",
+      "commands": [
+        {
+          "name": "ban",
+          "category": "moderation",
+          "type": "slash",
+          "description": "Ban a member from the server",
+          "memberPermissions": "BanMembers",
+          "memberPermissionsLabel": "Ban Members",
+          "staffAction": {
+            "key": "ban",
+            "label": "Ban"
+          },
+          "cooldownSeconds": null,
+          "helpCategory": "Moderation",
+          "options": [
+            {
+              "name": "member",
+              "type": "user",
+              "required": true,
+              "description": "Who to ban"
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "required": false,
+              "description": "Reason for the ban",
+              "autocomplete": true,
+              "maxLength": 512
+            },
+            {
+              "name": "duration",
+              "type": "string",
+              "required": false,
+              "description": "How long, like 6h or 7d. Uses the server default if empty",
+              "autocomplete": true,
+              "maxLength": 50,
+              "default": "Server's default ban duration, or permanent if none is set"
+            },
+            {
+              "name": "deletedays",
+              "type": "string",
+              "required": false,
+              "description": "How much of their recent messages to delete",
+              "choices": [
+                {
+                  "name": "Don't delete any",
+                  "value": "0"
+                },
+                {
+                  "name": "Last 24 hours",
+                  "value": "86400"
+                },
+                {
+                  "name": "Last 48 hours",
+                  "value": "172800"
+                },
+                {
+                  "name": "Last 3 days",
+                  "value": "259200"
+                },
+                {
+                  "name": "Last 4 days",
+                  "value": "345600"
+                },
+                {
+                  "name": "Last 5 days",
+                  "value": "432000"
+                },
+                {
+                  "name": "Last 6 days",
+                  "value": "518400"
+                },
+                {
+                  "name": "Last 7 days",
+                  "value": "604800"
+                }
+              ],
+              "default": "Server's default for bans, or none"
+            },
+            {
+              "name": "visible",
+              "type": "string",
+              "required": false,
+              "description": "Show the reply to everyone. Defaults to yes",
+              "choices": [
+                {
+                  "name": "Yes",
+                  "value": "yes"
+                },
+                {
+                  "name": "No",
+                  "value": "no"
+                }
+              ],
+              "default": "yes"
+            }
+          ],
+          "subcommandGroups": [],
+          "subcommands": [],
+          "behavior": "Bans the user and creates a ban case. The user doesn't have to be in the server. Without a duration it uses the server's default ban duration, or bans permanently if none is set, and timed bans are lifted automatically when they expire.",
+          "notes": [
+            "Counts toward the server's hourly ban/kick limit.",
+            "When member DMs or ban appeals are on, the user is DMed before the ban. The DM has an Appeal button if appeals or an appeal link are set up.",
+            "Fails if they're already banned, if they're you, Guard or the owner, or if their highest role is as high as yours or above Guard's."
+          ]
+        },
+        {
+          "name": "case",
+          "category": "moderation",
+          "type": "slash",
+          "description": "View and manage moderation cases",
+          "memberPermissions": "ModerateMembers",
+          "memberPermissionsLabel": "Timeout Members",
+          "staffAction": {
+            "key": "view",
+            "label": "Look Up"
+          },
+          "cooldownSeconds": null,
+          "helpCategory": "Moderation",
+          "options": [],
+          "subcommandGroups": [],
+          "subcommands": [
+            {
+              "name": "show",
+              "description": "Show a case",
+              "options": [
+                {
+                  "name": "case",
+                  "type": "integer",
+                  "required": true,
+                  "description": "Case number",
+                  "minValue": 1
+                },
+                {
+                  "name": "visible",
+                  "type": "string",
+                  "required": false,
+                  "description": "Show the reply to everyone. Defaults to no",
+                  "choices": [
+                    {
+                      "name": "Yes",
+                      "value": "yes"
+                    },
+                    {
+                      "name": "No",
+                      "value": "no"
+                    }
+                  ],
+                  "default": "no"
+                }
+              ],
+              "behavior": "Shows a case's member, moderator, reason, creation date, duration, expiry, deleted messages, status and resolution. Only you see it unless visible is Yes."
+            },
+            {
+              "name": "update",
+              "description": "Change a case's reason or duration or add evidence",
+              "options": [
+                {
+                  "name": "case",
+                  "type": "integer",
+                  "required": true,
+                  "description": "Case number",
+                  "minValue": 1
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "required": false,
+                  "description": "The new reason",
+                  "autocomplete": true,
+                  "maxLength": 512
+                },
+                {
+                  "name": "duration",
+                  "type": "string",
+                  "required": false,
+                  "description": "New duration counted from when the case was made, like 7d",
+                  "autocomplete": true,
+                  "maxLength": 50
+                },
+                {
+                  "name": "evidence",
+                  "type": "attachment",
+                  "required": false,
+                  "description": "A file to add as evidence"
+                },
+                {
+                  "name": "message",
+                  "type": "string",
+                  "required": false,
+                  "description": "A message link to add as evidence"
+                },
+                {
+                  "name": "visible",
+                  "type": "string",
+                  "required": false,
+                  "description": "Show the reply to everyone. Defaults to no",
+                  "choices": [
+                    {
+                      "name": "Yes",
+                      "value": "yes"
+                    },
+                    {
+                      "name": "No",
+                      "value": "no"
+                    }
+                  ],
+                  "default": "no"
+                }
+              ],
+              "behavior": "Changes the reason or duration and adds file or message-link evidence, recording every change in the case's history. At least one change is required. For an active mute, a new duration also changes the member's actual Discord timeout (max 28 days)."
+            },
+            {
+              "name": "delete",
+              "description": "Delete a case",
+              "options": [
+                {
+                  "name": "case",
+                  "type": "integer",
+                  "required": true,
+                  "description": "Case number",
+                  "minValue": 1
+                }
+              ],
+              "behavior": "Asks you to confirm with a Delete or Cancel button (60 seconds), then deletes the case. Any ban or mute from the case stays in place."
+            },
+            {
+              "name": "resolve",
+              "description": "Resolve a case by unwarning, unmuting, unquarantining or unbanning",
+              "options": [
+                {
+                  "name": "case",
+                  "type": "integer",
+                  "required": true,
+                  "description": "Case number",
+                  "minValue": 1
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "required": false,
+                  "description": "Why the case is resolved",
+                  "autocomplete": true,
+                  "maxLength": 512
+                }
+              ],
+              "behavior": "Undoes the case's action: it removes a warning, lifts an active timeout, lets the member out of quarantine, or unbans a user who is still banned. Otherwise it just marks the case resolved. Fails if the case is already resolved."
+            },
+            {
+              "name": "notes",
+              "description": "Add a note to a case",
+              "options": [
+                {
+                  "name": "case",
+                  "type": "integer",
+                  "required": true,
+                  "description": "Case number",
+                  "minValue": 1
+                }
+              ],
+              "behavior": "Opens a form that shows the case's 5 latest notes and lets you add a new one (up to 1,000 characters)."
+            }
+          ],
+          "behavior": "Look up and manage a single moderation case by its number.",
+          "notes": [
+            "show and notes only need the Look Up staff action. update, delete and resolve also need the staff action for the case's type (for example Ban for a ban case), and your highest role must be above the member's."
+          ]
+        },
+        {
+          "name": "cases",
+          "category": "moderation",
+          "type": "slash",
+          "description": "Search the server's moderation cases",
+          "memberPermissions": "ModerateMembers",
+          "memberPermissionsLabel": "Timeout Members",
+          "staffAction": {
+            "key": "view",
+            "label": "Look Up"
+          },
+          "cooldownSeconds": null,
+          "helpCategory": "Moderation",
+          "options": [
+            {
+              "name": "member",
+              "type": "user",
+              "required": false,
+              "description": "Cases of this member"
+            },
+            {
+              "name": "moderator",
+              "type": "user",
+              "required": false,
+              "description": "Cases by this moderator"
+            },
+            {
+              "name": "action",
+              "type": "string",
+              "required": false,
+              "description": "Cases of this action",
+              "choices": [
+                {
+                  "name": "Warn",
+                  "value": "warn"
+                },
+                {
+                  "name": "Unwarn",
+                  "value": "unwarn"
+                },
+                {
+                  "name": "Kick",
+                  "value": "kick"
+                },
+                {
+                  "name": "Ban",
+                  "value": "ban"
+                },
+                {
+                  "name": "Soft Ban",
+                  "value": "softban"
+                },
+                {
+                  "name": "Unban",
+                  "value": "unban"
+                },
+                {
+                  "name": "Mute",
+                  "value": "mute"
+                },
+                {
+                  "name": "Unmute",
+                  "value": "unmute"
+                },
+                {
+                  "name": "Quarantine",
+                  "value": "quarantine"
+                },
+                {
+                  "name": "Unquarantine",
+                  "value": "unquarantine"
+                },
+                {
+                  "name": "AutoMod",
+                  "value": "automod"
+                }
+              ]
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "required": false,
+              "description": "Cases with a reason containing this",
+              "autocomplete": true
+            },
+            {
+              "name": "export",
+              "type": "string",
+              "required": false,
+              "description": "Get the matching cases as a file only you can see",
+              "choices": [
+                {
+                  "name": "CSV for spreadsheets",
+                  "value": "csv"
+                }
+              ]
+            },
+            {
+              "name": "visible",
+              "type": "string",
+              "required": false,
+              "description": "Show the reply to everyone. Defaults to yes",
+              "choices": [
+                {
+                  "name": "Yes",
+                  "value": "yes"
+                },
+                {
+                  "name": "No",
+                  "value": "no"
+                }
+              ],
+              "default": "yes"
+            }
+          ],
+          "subcommandGroups": [],
+          "subcommands": [],
+          "behavior": "Lists the cases that match your filters, newest first, 5 per page, with counts for the last 24 hours, the last 7 days and all time. With export set to CSV, it sends only you a spreadsheet file of up to the latest 5,000 matching cases.",
+          "notes": [
+            "The reason filter is case-insensitive and also expands saved reason aliases.",
+            "For Unwarn, Unban, Unmute and Unquarantine, the moderator and reason filters match who resolved the case and why, and results are sorted by resolve date."
+          ]
+        },
+        {
+          "name": "channelmute",
+          "category": "moderation",
+          "type": "slash",
+          "description": "Stop a member from talking in one channel for a while",
+          "memberPermissions": "ModerateMembers",
+          "memberPermissionsLabel": "Timeout Members",
+          "staffAction": {
+            "key": "mute",
+            "label": "Mute"
+          },
+          "cooldownSeconds": null,
+          "helpCategory": "Moderation",
+          "options": [
+            {
+              "name": "member",
+              "type": "user",
+              "required": true,
+              "description": "Who to mute"
+            },
+            {
+              "name": "channel",
+              "type": "channel",
+              "required": true,
+              "description": "The channel",
+              "channelTypes": [
+                "text",
+                "announcement",
+                "voice",
+                "stage",
+                "forum"
+              ]
+            },
+            {
+              "name": "duration",
+              "type": "string",
+              "required": true,
+              "description": "How long, like 30m or 1h",
+              "autocomplete": true,
+              "maxLength": 50,
+              "min": "1 minute",
+              "max": "28 days"
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "required": false,
+              "description": "Why",
+              "autocomplete": true,
+              "maxLength": 512,
+              "default": "Channel mute by @<you>"
+            }
+          ],
+          "subcommandGroups": [],
+          "subcommands": [],
+          "behavior": "Gives the member a permission overwrite in that channel that denies sending messages, posting in threads, creating threads, reacting, speaking, voice messages and polls. When the time is up, Guard puts back the overwrite they had before.",
+          "notes": [
+            "Doesn't create a case.",
+            "Muting the same member in the same channel again replaces the earlier mute.",
+            "If they leave and rejoin, the mute is applied again while it's still running.",
+            "Admins can't be channel muted, and the member's highest role must be below yours.",
+            "The reason is used as written. Saved reason aliases aren't expanded."
+          ]
+        },
+        {
+          "name": "invites",
+          "category": "moderation",
+          "type": "slash",
+          "description": "Who invited who. Only you see it",
+          "memberPermissions": "ModerateMembers",
+          "memberPermissionsLabel": "Timeout Members",
+          "staffAction": {
+            "key": "view",
+            "label": "Look Up"
+          },
+          "cooldownSeconds": null,
+          "helpCategory": "Moderation",
+          "options": [],
+          "subcommandGroups": [],
+          "subcommands": [
+            {
+              "name": "user",
+              "description": "How many people a member invited and how many stayed",
+              "options": [
+                {
+                  "name": "member",
+                  "type": "user",
+                  "required": true,
+                  "description": "Whose invites to check"
+                }
+              ],
+              "behavior": "Shows how many people the member invited in the last 90 days and how many are still in the server, plus their open invites (up to 8) and how many uses each has. Open invites only show if Guard has Manage Server."
+            },
+            {
+              "name": "code",
+              "description": "Who joined with an invite",
+              "options": [
+                {
+                  "name": "invite",
+                  "type": "string",
+                  "required": true,
+                  "description": "The invite code or link",
+                  "maxLength": 100
+                }
+              ],
+              "behavior": "Shows an invite's creator, channel, uses and expiry, and who joined with it in the last 90 days (the 10 latest). If you have Manage Server, a Delete Invite button is included."
+            },
+            {
+              "name": "top",
+              "description": "The members who invited the most people",
+              "options": [],
+              "behavior": "Lists the top 10 inviters of the last 90 days, with how many people each one invited and how many are still in the server."
+            }
+          ],
+          "behavior": "Invite tracking lookups. Replies are only visible to you.",
+          "notes": []
+        },
+        {
+          "name": "kick",
+          "category": "moderation",
+          "type": "slash",
+          "description": "Kick a member from the server",
+          "memberPermissions": "KickMembers",
+          "memberPermissionsLabel": "Kick Members",
+          "staffAction": {
+            "key": "kick",
+            "label": "Kick"
+          },
+          "cooldownSeconds": null,
+          "helpCategory": "Moderation",
+          "options": [
+            {
+              "name": "member",
+              "type": "user",
+              "required": true,
+              "description": "Who to kick"
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "required": false,
+              "description": "Reason for the kick",
+              "autocomplete": true,
+              "maxLength": 512
+            },
+            {
+              "name": "visible",
+              "type": "string",
+              "required": false,
+              "description": "Show the reply to everyone. Defaults to yes",
+              "choices": [
+                {
+                  "name": "Yes",
+                  "value": "yes"
+                },
+                {
+                  "name": "No",
+                  "value": "no"
+                }
+              ],
+              "default": "yes"
+            }
+          ],
+          "subcommandGroups": [],
+          "subcommands": [],
+          "behavior": "Kicks the member and creates a kick case. If member DMs are on, Guard DMs them before the kick.",
+          "notes": [
+            "The member has to be in the server.",
+            "Counts toward the server's hourly ban/kick limit."
+          ]
+        },
+        {
+          "name": "lock",
+          "category": "moderation",
+          "type": "slash",
+          "description": "Stop a role from sending messages in a channel",
+          "memberPermissions": "ManageChannels",
+          "memberPermissionsLabel": "Manage Channels",
+          "staffAction": {
+            "key": "lock",
+            "label": "Lock Channels"
+          },
+          "cooldownSeconds": null,
+          "helpCategory": "Moderation",
+          "options": [
+            {
+              "name": "channel",
+              "type": "channel",
+              "required": false,
+              "description": "Channel to lock. Defaults to this one",
+              "channelTypes": [
+                "text",
+                "voice",
+                "announcement",
+                "forum",
+                "media",
+                "stage",
+                "public thread",
+                "private thread",
+                "announcement thread"
+              ],
+              "default": "The current channel"
+            },
+            {
+              "name": "role",
+              "type": "role",
+              "required": false,
+              "description": "Role to lock it for. Defaults to @everyone",
+              "default": "@everyone"
+            },
+            {
+              "name": "message",
+              "type": "string",
+              "required": false,
+              "description": "A message to post in the channel",
+              "maxLength": 1000
+            },
+            {
+              "name": "viewchannel",
+              "type": "string",
+              "required": false,
+              "description": "Also clear an allowed View Channel. Defaults to yes",
+              "choices": [
+                {
+                  "name": "Yes",
+                  "value": "yes"
+                },
+                {
+                  "name": "No",
+                  "value": "no"
+                }
+              ],
+              "default": "yes"
+            },
+            {
+              "name": "visible",
+              "type": "string",
+              "required": false,
+              "description": "Show the reply to everyone. Defaults to yes",
+              "choices": [
+                {
+                  "name": "Yes",
+                  "value": "yes"
+                },
+                {
+                  "name": "No",
+                  "value": "no"
+                }
+              ],
+              "default": "yes"
+            }
+          ],
+          "subcommandGroups": [],
+          "subcommands": [],
+          "behavior": "Denies Send Messages and Send Messages in Threads for the role in the channel, and remembers the old permissions so /unlock can restore them. A thread is locked instead, and an optional message is posted as a 'Channel locked' embed.",
+          "notes": [
+            "With viewchannel on (the default), an explicit View Channel allow for that role is reset to neutral.",
+            "You can only lock for roles below your highest role."
+          ]
+        },
+        {
+          "name": "lockall",
+          "category": "moderation",
+          "type": "slash",
+          "description": "Lock every channel picked in the channel locking settings",
+          "memberPermissions": "ManageChannels",
+          "memberPermissionsLabel": "Manage Channels",
+          "staffAction": {
+            "key": "lock",
+            "label": "Lock Channels"
+          },
+          "cooldownSeconds": 10,
+          "helpCategory": "Moderation",
+          "options": [
+            {
+              "name": "reason",
+              "type": "string",
+              "required": false,
+              "description": "Reason for the lockdown",
+              "autocomplete": true,
+              "maxLength": 512
+            },
+            {
+              "name": "message",
+              "type": "string",
+              "required": false,
+              "description": "A message to post in every locked channel",
+              "maxLength": 1000
+            },
+            {
+              "name": "visible",
+              "type": "string",
+              "required": false,
+              "description": "Show the reply to everyone. Defaults to yes",
+              "choices": [
+                {
+                  "name": "Yes",
+                  "value": "yes"
+                },
+                {
+                  "name": "No",
+                  "value": "no"
+                }
+              ],
+              "default": "yes"
+            }
+          ],
+          "subcommandGroups": [],
+          "subcommands": [],
+          "behavior": "Locks every channel picked in /settings > Moderation > Channel Locking (a picked category includes its channels). Depending on the lock mode, it locks the picked roles, or locks @everyone while the picked roles can still talk. It then reports how many channels and roles it locked and posts the optional message in each channel it changed.",
+          "notes": [
+            "Fails if no channels or roles are set up for locking.",
+            "The reason goes into Discord's audit log."
+          ]
+        },
+        {
+          "name": "massban",
+          "category": "moderation",
+          "type": "slash",
+          "description": "Ban every member matching some filters, for cleaning up raids",
+          "memberPermissions": "BanMembers",
+          "memberPermissionsLabel": "Ban Members",
+          "staffAction": {
+            "key": "ban",
+            "label": "Ban"
+          },
+          "cooldownSeconds": 10,
+          "helpCategory": "Moderation",
+          "options": [
+            {
+              "name": "joined_after",
+              "type": "string",
+              "required": false,
+              "description": "Only members who joined within this long, like 30m or 2h",
+              "maxLength": 50
+            },
+            {
+              "name": "joined_before",
+              "type": "string",
+              "required": false,
+              "description": "Only members who joined more than this long ago, like 10m",
+              "maxLength": 50
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "description": "Only names matching this, like raider* or *nitro*. Not case sensitive",
+              "maxLength": 50
+            },
+            {
+              "name": "account_younger_than",
+              "type": "string",
+              "required": false,
+              "description": "Only accounts newer than this, like 1d or 7d",
+              "maxLength": 50
+            },
+            {
+              "name": "no_avatar",
+              "type": "string",
+              "required": false,
+              "description": "Only members with the default avatar. Defaults to no",
+              "choices": [
+                {
+                  "name": "Yes",
+                  "value": "yes"
+                },
+                {
+                  "name": "No",
+                  "value": "no"
+                }
+              ],
+              "default": "no"
+            },
+            {
+              "name": "no_roles",
+              "type": "string",
+              "required": false,
+              "description": "Skip members who have any roles. Defaults to yes",
+              "choices": [
+                {
+                  "name": "Yes",
+                  "value": "yes"
+                },
+                {
+                  "name": "No",
+                  "value": "no"
+                }
+              ],
+              "default": "yes"
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "required": false,
+              "description": "Reason for the ban",
+              "maxLength": 400
+            },
+            {
+              "name": "deletedays",
+              "type": "string",
+              "required": false,
+              "description": "How much of their recent messages to delete. Defaults to none",
+              "choices": [
+                {
+                  "name": "None",
+                  "value": "0"
+                },
+                {
+                  "name": "Last hour",
+                  "value": "3600"
+                },
+                {
+                  "name": "Last day",
+                  "value": "86400"
+                }
+              ],
+              "default": "0"
+            }
+          ],
+          "subcommandGroups": [],
+          "subcommands": [],
+          "behavior": "Finds every member matching the filters and shows only you a preview with a Ban and a Cancel button. Confirming bans them in bulk and posts a Mass Ban entry to the audit logs.",
+          "notes": [
+            "Needs at least one of joined_after, joined_before, name, account_younger_than or no_avatar.",
+            "The name filter matches username, display name or nickname, and * is a wildcard.",
+            "Skips staff, bots, the owner, you, Guard, and anyone at or above your highest role or Guard's.",
+            "Bans at most 1,000 members per run, newest joiners first. Servers with more than 25,000 members can't use it, and only one mass ban or kick can run in a server at a time. The preview expires after 10 minutes.",
+            "Respects the hourly ban/kick limit and Anti-Nuke's limits. No individual cases are created and members aren't DMed."
+          ]
+        },
+        {
+          "name": "masskick",
+          "category": "moderation",
+          "type": "slash",
+          "description": "Kick every member matching some filters, for cleaning up raids",
+          "memberPermissions": "KickMembers",
+          "memberPermissionsLabel": "Kick Members",
+          "staffAction": {
+            "key": "kick",
+            "label": "Kick"
+          },
+          "cooldownSeconds": 10,
+          "helpCategory": "Moderation",
+          "options": [
+            {
+              "name": "joined_after",
+              "type": "string",
+              "required": false,
+              "description": "Only members who joined within this long, like 30m or 2h",
+              "maxLength": 50
+            },
+            {
+              "name": "joined_before",
+              "type": "string",
+              "required": false,
+              "description": "Only members who joined more than this long ago, like 10m",
+              "maxLength": 50
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "description": "Only names matching this, like raider* or *nitro*. Not case sensitive",
+              "maxLength": 50
+            },
+            {
+              "name": "account_younger_than",
+              "type": "string",
+              "required": false,
+              "description": "Only accounts newer than this, like 1d or 7d",
+              "maxLength": 50
+            },
+            {
+              "name": "no_avatar",
+              "type": "string",
+              "required": false,
+              "description": "Only members with the default avatar. Defaults to no",
+              "choices": [
+                {
+                  "name": "Yes",
+                  "value": "yes"
+                },
+                {
+                  "name": "No",
+                  "value": "no"
+                }
+              ],
+              "default": "no"
+            },
+            {
+              "name": "no_roles",
+              "type": "string",
+              "required": false,
+              "description": "Skip members who have any roles. Defaults to yes",
+              "choices": [
+                {
+                  "name": "Yes",
+                  "value": "yes"
+                },
+                {
+                  "name": "No",
+                  "value": "no"
+                }
+              ],
+              "default": "yes"
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "required": false,
+              "description": "Reason for the kick",
+              "maxLength": 400
+            }
+          ],
+          "subcommandGroups": [],
+          "subcommands": [],
+          "behavior": "Finds every member matching the filters and shows only you a preview with a Kick and a Cancel button. Confirming kicks them and posts a Mass Kick entry to the audit logs.",
+          "notes": [
+            "Needs at least one of joined_after, joined_before, name, account_younger_than or no_avatar.",
+            "The name filter matches username, display name or nickname, and * is a wildcard.",
+            "Skips staff, bots, the owner, you, Guard, and anyone at or above your highest role or Guard's.",
+            "Kicks at most 1,000 members per run, newest joiners first. Servers with more than 25,000 members can't use it, and only one mass ban or kick can run in a server at a time. The preview expires after 10 minutes.",
+            "Respects the hourly ban/kick limit and Anti-Nuke's limits. No individual cases are created and members aren't DMed."
+          ]
+        },
+        {
+          "name": "modstats",
+          "category": "moderation",
+          "type": "slash",
+          "description": "Warnings, mutes, kicks and bans by each staff member",
+          "memberPermissions": "ManageGuild",
+          "memberPermissionsLabel": "Manage Server",
+          "staffAction": null,
+          "cooldownSeconds": null,
+          "helpCategory": "Moderation",
+          "options": [
+            {
+              "name": "member",
+              "type": "user",
+              "required": false,
+              "description": "Only this staff member, with their latest cases"
+            },
+            {
+              "name": "period",
+              "type": "string",
+              "required": false,
+              "description": "How far back. Defaults to 30 days",
+              "choices": [
+                {
+                  "name": "Last 7 days",
+                  "value": "7d"
+                },
+                {
+                  "name": "Last 30 days",
+                  "value": "30d"
+                },
+                {
+                  "name": "Last 90 days",
+                  "value": "90d"
+                },
+                {
+                  "name": "All time",
+                  "value": "all"
+                }
+              ],
+              "default": "30d"
+            }
+          ],
+          "subcommandGroups": [],
+          "subcommands": [],
+          "behavior": "Shows only you each staff member's action count for the period (top 15), broken down by warn, mute, quarantine, kick, ban and more, plus how many actions Guard took on its own. With a member, it shows that person's totals and their 5 latest cases.",
+          "notes": [
+            "Needs the real Manage Server permission. Guard staff roles don't count.",
+            "Actions taken directly in Discord count too, since Guard records them as cases."
+          ]
+        },
+        {
+          "name": "mute",
+          "category": "moderation",
+          "type": "slash",
+          "description": "Time out a member so they can't talk for a while",
+          "memberPermissions": "ModerateMembers",
+          "memberPermissionsLabel": "Timeout Members",
+          "staffAction": {
+            "key": "mute",
+            "label": "Mute"
+          },
+          "cooldownSeconds": null,
+          "helpCategory": "Moderation",
+          "options": [
+            {
+              "name": "member",
+              "type": "user",
+              "required": true,
+              "description": "Who to mute"
+            },
+            {
+              "name": "duration",
+              "type": "string",
+              "required": true,
+              "description": "How long, like 10m or 1d. Up to 28 days",
+              "autocomplete": true,
+              "maxLength": 50,
+              "min": "1 minute",
+              "max": "28 days"
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "required": false,
+              "description": "Reason for the mute",
+              "autocomplete": true,
+              "maxLength": 512
+            },
+            {
+              "name": "visible",
+              "type": "string",
+              "required": false,
+              "description": "Show the reply to everyone. Defaults to yes",
+              "choices": [
+                {
+                  "name": "Yes",
+                  "value": "yes"
+                },
+                {
+                  "name": "No",
+                  "value": "no"
+                }
+              ],
+              "default": "yes"
+            }
+          ],
+          "subcommandGroups": [],
+          "subcommands": [],
+          "behavior": "Puts the member in a Discord timeout for the duration and creates a mute case. If member DMs are on, Guard DMs them.",
+          "notes": [
+            "Mutes can't be permanent. Fails if the member is already muted, isn't in the server, or is a bot."
+          ]
+        },
+        {
+          "name": "note",
+          "category": "moderation",
+          "type": "slash",
+          "description": "Private staff notes about someone. They never see them",
+          "memberPermissions": "ModerateMembers",
+          "memberPermissionsLabel": "Timeout Members",
+          "staffAction": {
+            "key": "view",
+            "label": "Look Up"
+          },
+          "cooldownSeconds": null,
+          "helpCategory": "Moderation",
+          "options": [],
+          "subcommandGroups": [],
+          "subcommands": [
+            {
+              "name": "add",
+              "description": "Write a note about someone",
+              "options": [
+                {
+                  "name": "user",
+                  "type": "user",
+                  "required": true,
+                  "description": "Who it's about, in the server or not"
+                },
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "The note",
+                  "maxLength": 500
+                }
+              ],
+              "behavior": "Saves a numbered note about the user that only staff can see. A user can have up to 50 notes."
+            },
+            {
+              "name": "list",
+              "description": "Read the notes about someone",
+              "options": [
+                {
+                  "name": "user",
+                  "type": "user",
+                  "required": true,
+                  "description": "Whose notes to show"
+                }
+              ],
+              "behavior": "Lists the user's notes, newest first, 5 per page, with each note's number, author and date."
+            },
+            {
+              "name": "remove",
+              "description": "Remove a note",
+              "options": [
+                {
+                  "name": "user",
+                  "type": "user",
+                  "required": true,
+                  "description": "Who the note is about"
+                },
+                {
+                  "name": "note_id",
+                  "type": "integer",
+                  "required": true,
+                  "description": "The note's number from /note list",
+                  "minValue": 1
+                }
+              ],
+              "behavior": "Deletes the note. Only its author or someone with Manage Server can remove it."
+            }
+          ],
+          "behavior": "Private staff notes about any user. Replies are only visible to you.",
+          "notes": []
+        },
+        {
+          "name": "purge",
+          "category": "moderation",
+          "type": "slash",
+          "description": "Delete recent messages in this channel",
+          "memberPermissions": "ManageMessages",
+          "memberPermissionsLabel": "Manage Messages",
+          "staffAction": {
+            "key": "messages",
+            "label": "Delete Messages"
+          },
+          "cooldownSeconds": 3,
+          "helpCategory": "Moderation",
+          "options": [
+            {
+              "name": "amount",
+              "type": "integer",
+              "required": false,
+              "description": "How many to delete. Defaults to 10",
+              "minValue": 1,
+              "maxValue": 100,
+              "default": 10
+            },
+            {
+              "name": "member",
+              "type": "user",
+              "required": false,
+              "description": "Only delete messages from this member"
+            },
+            {
+              "name": "content",
+              "type": "string",
+              "required": false,
+              "description": "Only delete messages with this text",
+              "maxLength": 200
+            },
+            {
+              "name": "pinned",
+              "type": "string",
+              "required": false,
+              "description": "Also delete pinned messages. Defaults to no",
+              "choices": [
+                {
+                  "name": "Yes",
+                  "value": "yes"
+                },
+                {
+                  "name": "No",
+                  "value": "no"
+                }
+              ],
+              "default": "no"
+            },
+            {
+              "name": "bots",
+              "type": "string",
+              "required": false,
+              "description": "Only delete messages from bots. Defaults to no",
+              "choices": [
+                {
+                  "name": "Yes",
+                  "value": "yes"
+                },
+                {
+                  "name": "No",
+                  "value": "no"
+                }
+              ],
+              "default": "no"
+            },
+            {
+              "name": "start",
+              "type": "string",
+              "required": false,
+              "description": "ID or link of the newest message to delete. Defaults to the latest"
+            },
+            {
+              "name": "end",
+              "type": "string",
+              "required": false,
+              "description": "ID or link of the oldest message to delete"
+            }
+          ],
+          "subcommandGroups": [],
+          "subcommands": [],
+          "behavior": "Looks through the channel's latest 100 messages (or the 100 before start), then deletes up to amount of the ones that match your filters. It then posts how many it deleted and logs the purge.",
+          "notes": [
+            "The content filter is a case-insensitive contains match.",
+            "Messages older than 14 days can't be bulk deleted, so Guard deletes up to 25 of them one by one.",
+            "Guard needs Manage Messages and Read Message History in the channel."
+          ]
+        },
+        {
+          "name": "purgeall",
+          "category": "moderation",
+          "type": "slash",
+          "description": "Delete a member's messages or a link or text across every channel",
+          "memberPermissions": "ManageMessages",
+          "memberPermissionsLabel": "Manage Messages",
+          "staffAction": {
+            "key": "purgeall",
+            "label": "Purge Everywhere"
+          },
+          "cooldownSeconds": 10,
+          "helpCategory": "Moderation",
+          "options": [
+            {
+              "name": "member",
+              "type": "user",
+              "required": false,
+              "description": "Delete this member's messages"
+            },
+            {
+              "name": "link",
+              "type": "string",
+              "required": false,
+              "description": "Delete messages linking to this site, like scam.example",
+              "maxLength": 300
+            },
+            {
+              "name": "content",
+              "type": "string",
+              "required": false,
+              "description": "Delete messages containing these words",
+              "maxLength": 200
+            },
+            {
+              "name": "within",
+              "type": "string",
+              "required": false,
+              "description": "How far back. Defaults to 24 hours",
+              "choices": [
+                {
+                  "name": "Last hour",
+                  "value": "1h"
+                },
+                {
+                  "name": "Last 6 hours",
+                  "value": "6h"
+                },
+                {
+                  "name": "Last 24 hours",
+                  "value": "24h"
+                },
+                {
+                  "name": "Last 3 days",
+                  "value": "3d"
+                },
+                {
+                  "name": "Last 7 days",
+                  "value": "7d"
+                },
+                {
+                  "name": "Last 14 days",
+                  "value": "14d"
+                }
+              ],
+              "default": "24h"
+            },
+            {
+              "name": "amount",
+              "type": "integer",
+              "required": false,
+              "description": "Most messages to delete. Defaults to 250",
+              "minValue": 1,
+              "maxValue": 1000,
+              "default": 250
+            },
+            {
+              "name": "pinned",
+              "type": "string",
+              "required": false,
+              "description": "Also delete pinned messages. Defaults to no",
+              "choices": [
+                {
+                  "name": "Yes",
+                  "value": "yes"
+                },
+                {
+                  "name": "No",
+                  "value": "no"
+                }
+              ],
+              "default": "no"
+            }
+          ],
+          "subcommandGroups": [],
+          "subcommands": [],
+          "behavior": "Uses Discord's message search to find matching messages in every channel within the time window, then deletes them and logs the purge. Only you see the reply, which says how many it deleted, in how many channels, and how many it skipped.",
+          "notes": [
+            "Needs at least one of member, link or content. The link filter matches by hostname, and a www. address also matches the bare domain.",
+            "Content matching uses Discord search, which matches whole words.",
+            "Without a member filter, only messages from users are searched, not bots.",
+            "Skips archived threads, channels you can't see, and channels where Guard can't delete messages. Only one server-wide purge can run at a time.",
+            "Fails if Discord is still indexing the server's messages."
+          ]
+        },
+        {
+          "name": "quarantine",
+          "category": "moderation",
+          "type": "slash",
+          "description": "Take a member's roles and lock them in the quarantine channel",
+          "memberPermissions": "ManageRoles",
+          "memberPermissionsLabel": "Manage Roles",
+          "staffAction": {
+            "key": "quarantine",
+            "label": "Quarantine"
+          },
+          "cooldownSeconds": null,
+          "helpCategory": "Moderation",
+          "options": [
+            {
+              "name": "member",
+              "type": "user",
+              "required": true,
+              "description": "Who to quarantine"
+            },
+            {
+              "name": "duration",
+              "type": "string",
+              "required": false,
+              "description": "How long, like 1h or 7d. Leave it empty to keep them there until unquarantined",
+              "autocomplete": true,
+              "maxLength": 50,
+              "default": "Server's default quarantine duration, or until unquarantined if none is set"
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "required": false,
+              "description": "Reason for the quarantine",
+              "autocomplete": true,
+              "maxLength": 512
+            },
+            {
+              "name": "visible",
+              "type": "string",
+              "required": false,
+              "description": "Show the reply to everyone. Defaults to yes",
+              "choices": [
+                {
+                  "name": "Yes",
+                  "value": "yes"
+                },
+                {
+                  "name": "No",
+                  "value": "no"
+                }
+              ],
+              "default": "yes"
+            }
+          ],
+          "subcommandGroups": [],
+          "subcommands": [],
+          "behavior": "Saves and removes the member's roles (app-managed roles stay), gives them the quarantine role, and creates a quarantine case. A timed quarantine ends on its own and gives the roles back. If member DMs are on, Guard DMs them.",
+          "notes": [
+            "Needs a quarantine role set in /settings > Moderation > Quarantine. The role must be below Guard's highest role and have no risky permissions like Administrator.",
+            "If they leave and rejoin while quarantined, the quarantine role is given back.",
+            "Counts toward the server's hourly ban/kick limit. Bots can't be quarantined."
+          ]
+        },
+        {
+          "name": "raid",
+          "category": "moderation",
+          "type": "slash",
+          "description": "Start, end or check raid mode",
+          "memberPermissions": "ManageGuild",
+          "memberPermissionsLabel": "Manage Server",
+          "staffAction": {
+            "key": "raids",
+            "label": "Raid Mode"
+          },
+          "cooldownSeconds": null,
+          "helpCategory": "Protection",
+          "options": [],
+          "subcommandGroups": [],
+          "subcommands": [
+            {
+              "name": "start",
+              "description": "Start raid mode now, joins from the last minute count as the raid",
+              "options": [
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "required": false,
+                  "description": "Shown in the alert",
+                  "maxLength": 200
+                }
+              ],
+              "behavior": "Starts raid mode with the Anti-Raid settings: it may pause invites and DMs, lock channels, and act on everyone who joined in the last minute (kick, ban, timeout, quarantine or verify again). It also posts a raid alert, and raid mode ends on its own once the joins stop."
+            },
+            {
+              "name": "end",
+              "description": "End raid mode and undo what it changed",
+              "options": [],
+              "behavior": "Ends the current raid, lifts the invite and DM pause Guard set, and unlocks the channels raid mode locked."
+            },
+            {
+              "name": "status",
+              "description": "See the current or latest raid",
+              "options": [],
+              "behavior": "Shows the current or most recent raid: what triggered it, when it started and ends (or ended), how many joined, and how many were kicked, banned or quarantined."
+            }
+          ],
+          "behavior": "Manual control over Guard's raid mode.",
+          "notes": []
+        },
+        {
+          "name": "softban",
+          "category": "moderation",
+          "type": "slash",
+          "description": "Ban and unban a member right away to clear their messages",
+          "memberPermissions": "BanMembers",
+          "memberPermissionsLabel": "Ban Members",
+          "staffAction": {
+            "key": "ban",
+            "label": "Ban"
+          },
+          "cooldownSeconds": null,
+          "helpCategory": "Moderation",
+          "options": [
+            {
+              "name": "member",
+              "type": "user",
+              "required": true,
+              "description": "Who to soft ban"
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "required": false,
+              "description": "Reason for the soft ban",
+              "autocomplete": true,
+              "maxLength": 512
+            },
+            {
+              "name": "deletedays",
+              "type": "string",
+              "required": false,
+              "description": "How much of their messages to delete. Defaults to 24 hours",
+              "choices": [
+                {
+                  "name": "Don't delete any",
+                  "value": "0"
+                },
+                {
+                  "name": "Last 24 hours",
+                  "value": "86400"
+                },
+                {
+                  "name": "Last 48 hours",
+                  "value": "172800"
+                },
+                {
+                  "name": "Last 3 days",
+                  "value": "259200"
+                },
+                {
+                  "name": "Last 4 days",
+                  "value": "345600"
+                },
+                {
+                  "name": "Last 5 days",
+                  "value": "432000"
+                },
+                {
+                  "name": "Last 6 days",
+                  "value": "518400"
+                },
+                {
+                  "name": "Last 7 days",
+                  "value": "604800"
+                }
+              ],
+              "default": "Server's default for soft bans, or the last 24 hours"
+            },
+            {
+              "name": "visible",
+              "type": "string",
+              "required": false,
+              "description": "Show the reply to everyone. Defaults to yes",
+              "choices": [
+                {
+                  "name": "Yes",
+                  "value": "yes"
+                },
+                {
+                  "name": "No",
+                  "value": "no"
+                }
+              ],
+              "default": "yes"
+            }
+          ],
+          "subcommandGroups": [],
+          "subcommands": [],
+          "behavior": "Bans the user to delete their recent messages, then unbans them right away so they can rejoin. It records a soft ban case that is resolved immediately.",
+          "notes": [
+            "Counts toward the server's hourly ban/kick limit.",
+            "If member DMs are on, they're DMed before the ban, with an appeal link button if one is set."
+          ]
+        },
+        {
+          "name": "temprole",
+          "category": "moderation",
+          "type": "slash",
+          "description": "Give a member a role for a while",
+          "memberPermissions": "ManageRoles",
+          "memberPermissionsLabel": "Manage Roles",
+          "staffAction": {
+            "key": "roles",
+            "label": "Give Roles"
+          },
+          "cooldownSeconds": null,
+          "helpCategory": "Moderation",
+          "options": [
+            {
+              "name": "member",
+              "type": "user",
+              "required": true,
+              "description": "Who gets the role"
+            },
+            {
+              "name": "role",
+              "type": "role",
+              "required": true,
+              "description": "Role to give"
+            },
+            {
+              "name": "duration",
+              "type": "string",
+              "required": true,
+              "description": "How long, like 2h or 1d",
+              "autocomplete": true,
+              "maxLength": 50,
+              "min": "1 minute",
+              "max": "1 year"
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "required": false,
+              "description": "Why",
+              "autocomplete": true,
+              "maxLength": 512,
+              "default": "Temporary role by @<you>"
+            }
+          ],
+          "subcommandGroups": [],
+          "subcommands": [],
+          "behavior": "Gives the member the role and takes it back automatically when the time is up. If they leave and rejoin while it's still running, the role is given back.",
+          "notes": [
+            "Doesn't create a case.",
+            "The role must be below Guard's and your highest roles, can't belong to an app, can't be a honeypot trap role, and can't have risky permissions you don't have. The member's highest role must be below yours.",
+            "The reason is used as written. Saved reason aliases aren't expanded."
+          ]
+        },
+        {
+          "name": "unban",
+          "category": "moderation",
+          "type": "slash",
+          "description": "Unban a user",
+          "memberPermissions": "BanMembers",
+          "memberPermissionsLabel": "Ban Members",
+          "staffAction": {
+            "key": "ban",
+            "label": "Ban"
+          },
+          "cooldownSeconds": null,
+          "helpCategory": "Moderation",
+          "options": [
+            {
+              "name": "member",
+              "type": "user",
+              "required": true,
+              "description": "Who to unban. Their ID works too"
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "required": false,
+              "description": "Reason for the unban",
+              "autocomplete": true,
+              "maxLength": 512
+            },
+            {
+              "name": "visible",
+              "type": "string",
+              "required": false,
+              "description": "Show the reply to everyone. Defaults to yes",
+              "choices": [
+                {
+                  "name": "Yes",
+                  "value": "yes"
+                },
+                {
+                  "name": "No",
+                  "value": "no"
+                }
+              ],
+              "default": "yes"
+            }
+          ],
+          "subcommandGroups": [],
+          "subcommands": [],
+          "behavior": "Unbans the user and resolves their active ban case. If member DMs are on, Guard tries to DM them.",
+          "notes": [
+            "Fails if they aren't banned."
+          ]
+        },
+        {
+          "name": "unlock",
+          "category": "moderation",
+          "type": "slash",
+          "description": "Let a role send messages in a channel again",
+          "memberPermissions": "ManageChannels",
+          "memberPermissionsLabel": "Manage Channels",
+          "staffAction": {
+            "key": "lock",
+            "label": "Lock Channels"
+          },
+          "cooldownSeconds": null,
+          "helpCategory": "Moderation",
+          "options": [
+            {
+              "name": "channel",
+              "type": "channel",
+              "required": false,
+              "description": "Channel to unlock. Defaults to this one",
+              "channelTypes": [
+                "text",
+                "voice",
+                "announcement",
+                "forum",
+                "media",
+                "stage",
+                "public thread",
+                "private thread",
+                "announcement thread"
+              ],
+              "default": "The current channel"
+            },
+            {
+              "name": "role",
+              "type": "role",
+              "required": false,
+              "description": "Role to unlock it for. Defaults to @everyone",
+              "default": "@everyone"
+            },
+            {
+              "name": "viewchannel",
+              "type": "string",
+              "required": false,
+              "description": "Also give back View Channel if the lock took it. Defaults to yes",
+              "choices": [
+                {
+                  "name": "Yes",
+                  "value": "yes"
+                },
+                {
+                  "name": "No",
+                  "value": "no"
+                }
+              ],
+              "default": "yes"
+            },
+            {
+              "name": "visible",
+              "type": "string",
+              "required": false,
+              "description": "Show the reply to everyone. Defaults to yes",
+              "choices": [
+                {
+                  "name": "Yes",
+                  "value": "yes"
+                },
+                {
+                  "name": "No",
+                  "value": "no"
+                }
+              ],
+              "default": "yes"
+            }
+          ],
+          "subcommandGroups": [],
+          "subcommands": [],
+          "behavior": "Puts back the role's send permissions from before the lock (and View Channel, unless viewchannel is No). If Guard has no record of the lock, it only clears a deny that looks like Guard's own. A thread is unlocked instead.",
+          "notes": []
+        },
+        {
+          "name": "unlockall",
+          "category": "moderation",
+          "type": "slash",
+          "description": "Unlock every channel picked in the channel locking settings",
+          "memberPermissions": "ManageChannels",
+          "memberPermissionsLabel": "Manage Channels",
+          "staffAction": {
+            "key": "lock",
+            "label": "Lock Channels"
+          },
+          "cooldownSeconds": 10,
+          "helpCategory": "Moderation",
+          "options": [
+            {
+              "name": "reason",
+              "type": "string",
+              "required": false,
+              "description": "Reason for lifting the lockdown",
+              "autocomplete": true,
+              "maxLength": 512
+            },
+            {
+              "name": "message",
+              "type": "string",
+              "required": false,
+              "description": "A message to post in every unlocked channel",
+              "maxLength": 1000
+            },
+            {
+              "name": "visible",
+              "type": "string",
+              "required": false,
+              "description": "Show the reply to everyone. Defaults to yes",
+              "choices": [
+                {
+                  "name": "Yes",
+                  "value": "yes"
+                },
+                {
+                  "name": "No",
+                  "value": "no"
+                }
+              ],
+              "default": "yes"
+            }
+          ],
+          "subcommandGroups": [],
+          "subcommands": [],
+          "behavior": "Undoes the lockdown on every channel picked in the channel locking settings, putting back the permissions saved when they were locked. It posts the optional message in each channel it changed.",
+          "notes": [
+            "Only reverts locks Guard saved. Channels without a saved lock are left alone."
+          ]
+        },
+        {
+          "name": "unmute",
+          "category": "moderation",
+          "type": "slash",
+          "description": "Remove a member's timeout so they can talk again",
+          "memberPermissions": "ModerateMembers",
+          "memberPermissionsLabel": "Timeout Members",
+          "staffAction": {
+            "key": "mute",
+            "label": "Mute"
+          },
+          "cooldownSeconds": null,
+          "helpCategory": "Moderation",
+          "options": [
+            {
+              "name": "member",
+              "type": "user",
+              "required": true,
+              "description": "Who to unmute"
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "required": false,
+              "description": "Reason for the unmute",
+              "autocomplete": true,
+              "maxLength": 512
+            },
+            {
+              "name": "visible",
+              "type": "string",
+              "required": false,
+              "description": "Show the reply to everyone. Defaults to yes",
+              "choices": [
+                {
+                  "name": "Yes",
+                  "value": "yes"
+                },
+                {
+                  "name": "No",
+                  "value": "no"
+                }
+              ],
+              "default": "yes"
+            }
+          ],
+          "subcommandGroups": [],
+          "subcommands": [],
+          "behavior": "Removes the member's Discord timeout and resolves their active mute cases. If member DMs are on, Guard DMs them.",
+          "notes": [
+            "Fails if they aren't muted or aren't in the server."
+          ]
+        },
+        {
+          "name": "unquarantine",
+          "category": "moderation",
+          "type": "slash",
+          "description": "Let a member out of quarantine and give their roles back",
+          "memberPermissions": "ManageRoles",
+          "memberPermissionsLabel": "Manage Roles",
+          "staffAction": {
+            "key": "quarantine",
+            "label": "Quarantine"
+          },
+          "cooldownSeconds": null,
+          "helpCategory": "Moderation",
+          "options": [
+            {
+              "name": "member",
+              "type": "user",
+              "required": true,
+              "description": "Who to let out. Their ID works too if they left"
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "required": false,
+              "description": "Reason for letting them out",
+              "autocomplete": true,
+              "maxLength": 512
+            },
+            {
+              "name": "visible",
+              "type": "string",
+              "required": false,
+              "description": "Show the reply to everyone. Defaults to yes",
+              "choices": [
+                {
+                  "name": "Yes",
+                  "value": "yes"
+                },
+                {
+                  "name": "No",
+                  "value": "no"
+                }
+              ],
+              "default": "yes"
+            }
+          ],
+          "subcommandGroups": [],
+          "subcommands": [],
+          "behavior": "Removes the quarantine role, gives back the roles saved when they were quarantined, and resolves the quarantine case. If they already left, they won't be quarantined again when they come back.",
+          "notes": [
+            "Roles above you, roles with risky permissions you don't have, honeypot trap roles, and roles Guard can't manage aren't given back."
+          ]
+        },
+        {
+          "name": "unwarn",
+          "category": "moderation",
+          "type": "slash",
+          "description": "Remove warnings from a member",
+          "memberPermissions": "ModerateMembers",
+          "memberPermissionsLabel": "Timeout Members",
+          "staffAction": {
+            "key": "warn",
+            "label": "Warn"
+          },
+          "cooldownSeconds": null,
+          "helpCategory": "Moderation",
+          "options": [
+            {
+              "name": "member",
+              "type": "user",
+              "required": true,
+              "description": "Who to unwarn"
+            },
+            {
+              "name": "case",
+              "type": "integer",
+              "required": false,
+              "description": "The warning's case number. Defaults to all active ones",
+              "minValue": 1,
+              "default": "All active warnings"
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "required": false,
+              "description": "Reason for removing the warning",
+              "autocomplete": true,
+              "maxLength": 512
+            },
+            {
+              "name": "visible",
+              "type": "string",
+              "required": false,
+              "description": "Show the reply to everyone. Defaults to yes",
+              "choices": [
+                {
+                  "name": "Yes",
+                  "value": "yes"
+                },
+                {
+                  "name": "No",
+                  "value": "no"
+                }
+              ],
+              "default": "yes"
+            }
+          ],
+          "subcommandGroups": [],
+          "subcommands": [],
+          "behavior": "Resolves one warning by case number, or all of the member's active warnings if no case is given. If member DMs are on, Guard DMs them.",
+          "notes": [
+            "Works on users who left the server."
+          ]
+        },
+        {
+          "name": "user",
+          "category": "moderation",
+          "type": "slash",
+          "description": "What Guard knows about a member",
+          "memberPermissions": "ModerateMembers",
+          "memberPermissionsLabel": "Timeout Members",
+          "staffAction": {
+            "key": "view",
+            "label": "Look Up"
+          },
+          "cooldownSeconds": null,
+          "helpCategory": "Moderation",
+          "options": [],
+          "subcommandGroups": [],
+          "subcommands": [
+            {
+              "name": "info",
+              "description": "A member's account, cases and flags. Only you see it",
+              "options": [
+                {
+                  "name": "member",
+                  "type": "user",
+                  "required": true,
+                  "description": "Who to look up"
+                }
+              ],
+              "behavior": "Shows only you the account's age, when they joined (and whether they're a new member or a regular), who invited them, their case counts and 3 latest cases, active warnings, roles and staff notes. It also shows flags such as Guard Network scam reports, joining during a recent raid, not being verified, not having accepted the rules, or being timed out. If they aren't in the server, it shows whether they're banned."
+            }
+          ],
+          "behavior": "Member lookup for staff.",
+          "notes": []
+        },
+        {
+          "name": "verify",
+          "category": "moderation",
+          "type": "slash",
+          "description": "Let members in by hand",
+          "memberPermissions": "ManageRoles",
+          "memberPermissionsLabel": "Manage Roles",
+          "staffAction": {
+            "key": "roles",
+            "label": "Give Roles"
+          },
+          "cooldownSeconds": null,
+          "helpCategory": "Protection",
+          "options": [],
+          "subcommandGroups": [],
+          "subcommands": [
+            {
+              "name": "member",
+              "description": "Let a member in without the captcha",
+              "options": [
+                {
+                  "name": "member",
+                  "type": "user",
+                  "required": true,
+                  "description": "Who to verify"
+                }
+              ],
+              "behavior": "Verifies the member without the captcha: Guard gives them the verified roles, takes away the unverified roles, and logs that you verified them. This works even while verification is turned off, so members still waiting from before can be let in."
+            }
+          ],
+          "behavior": "Manual verification.",
+          "notes": [
+            "Needs verification roles picked in /settings > Verification.",
+            "Fails for bots, members who haven't accepted the server rules yet, members who are already verified, or when a verification role is above your highest role."
+          ]
+        },
+        {
+          "name": "warn",
+          "category": "moderation",
+          "type": "slash",
+          "description": "Give a member a warning",
+          "memberPermissions": "ModerateMembers",
+          "memberPermissionsLabel": "Timeout Members",
+          "staffAction": {
+            "key": "warn",
+            "label": "Warn"
+          },
+          "cooldownSeconds": null,
+          "helpCategory": "Moderation",
+          "options": [
+            {
+              "name": "member",
+              "type": "user",
+              "required": true,
+              "description": "Who to warn"
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "required": false,
+              "description": "Reason for the warning",
+              "autocomplete": true,
+              "maxLength": 512
+            },
+            {
+              "name": "duration",
+              "type": "string",
+              "required": false,
+              "description": "How long it lasts, like 7d. Uses the server default if empty",
+              "autocomplete": true,
+              "maxLength": 50,
+              "default": "Server's default warning duration, or permanent if none is set"
+            },
+            {
+              "name": "visible",
+              "type": "string",
+              "required": false,
+              "description": "Show the reply to everyone. Defaults to yes",
+              "choices": [
+                {
+                  "name": "Yes",
+                  "value": "yes"
+                },
+                {
+                  "name": "No",
+                  "value": "no"
+                }
+              ],
+              "default": "yes"
+            }
+          ],
+          "subcommandGroups": [],
+          "subcommands": [],
+          "behavior": "Creates a warning case, which expires after the duration if one applies. If member DMs are on, Guard DMs them, and reaching a warning count set up under the server's automatic punishments triggers that punishment.",
+          "notes": [
+            "The member has to be in the server, and bots can't be warned."
+          ]
+        },
+        {
+          "name": "warnings",
+          "category": "moderation",
+          "type": "slash",
+          "description": "Show a member's active warnings",
+          "memberPermissions": "ModerateMembers",
+          "memberPermissionsLabel": "Timeout Members",
+          "staffAction": {
+            "key": "view",
+            "label": "Look Up"
+          },
+          "cooldownSeconds": null,
+          "helpCategory": "Moderation",
+          "options": [
+            {
+              "name": "member",
+              "type": "user",
+              "required": true,
+              "description": "Whose warnings to show"
+            },
+            {
+              "name": "visible",
+              "type": "string",
+              "required": false,
+              "description": "Show the reply to everyone. Defaults to yes",
+              "choices": [
+                {
+                  "name": "Yes",
+                  "value": "yes"
+                },
+                {
+                  "name": "No",
+                  "value": "no"
+                }
+              ],
+              "default": "yes"
+            }
+          ],
+          "subcommandGroups": [],
+          "subcommands": [],
+          "behavior": "Lists the member's active warnings, newest first, 3 per page.",
+          "notes": []
+        },
+        {
+          "name": "watch",
+          "category": "moderation",
+          "type": "slash",
+          "description": "Keep an eye on someone. Only staff see it",
+          "memberPermissions": "ModerateMembers",
+          "memberPermissionsLabel": "Timeout Members",
+          "staffAction": {
+            "key": "view",
+            "label": "Look Up"
+          },
+          "cooldownSeconds": null,
+          "helpCategory": "Moderation",
+          "options": [],
+          "subcommandGroups": [],
+          "subcommands": [
+            {
+              "name": "add",
+              "description": "Add someone to the watchlist",
+              "options": [
+                {
+                  "name": "user",
+                  "type": "user",
+                  "required": true,
+                  "description": "Who to watch, in the server or not"
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "required": false,
+                  "description": "Why. Shown on every alert",
+                  "maxLength": 500
+                }
+              ],
+              "behavior": "Adds the user to the watchlist. Guard then posts alerts to the watchlist channel when they join, leave, change their profile, or start talking after a quiet spell. Adding someone who's already watched with a new reason updates the reason."
+            },
+            {
+              "name": "remove",
+              "description": "Stop watching someone",
+              "options": [
+                {
+                  "name": "user",
+                  "type": "user",
+                  "required": true,
+                  "description": "Who to stop watching"
+                }
+              ],
+              "behavior": "Removes the user from the watchlist."
+            },
+            {
+              "name": "list",
+              "description": "Everyone on the watchlist",
+              "options": [],
+              "behavior": "Lists everyone being watched, newest first, 8 per page, with who added them, when, and why."
+            }
+          ],
+          "behavior": "Staff watchlist. Replies are only visible to you.",
+          "notes": [
+            "Up to 500 people can be watched. Alerts only post when the watchlist is turned on and has a log channel in /settings."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "admin",
+      "title": "Admin",
+      "commands": [
+        {
+          "name": "automod",
+          "category": "admin",
+          "type": "slash",
+          "description": "AutoMod tools",
+          "memberPermissions": "ManageGuild",
+          "memberPermissionsLabel": "Manage Server",
+          "staffAction": null,
+          "cooldownSeconds": null,
+          "helpCategory": "Protection",
+          "options": [],
+          "subcommandGroups": [],
+          "subcommands": [
+            {
+              "name": "test",
+              "description": "Try a message against your AutoMod rules without punishing anyone",
+              "options": [
+                {
+                  "name": "message",
+                  "type": "string",
+                  "required": true,
+                  "description": "The message to try",
+                  "maxLength": 2000
+                },
+                {
+                  "name": "as",
+                  "type": "user",
+                  "required": false,
+                  "description": "Pretend this member sent it",
+                  "default": "You"
+                },
+                {
+                  "name": "in",
+                  "type": "channel",
+                  "required": false,
+                  "description": "Pretend it was sent in this channel",
+                  "channelTypes": [
+                    "text",
+                    "announcement",
+                    "voice",
+                    "public thread",
+                    "private thread"
+                  ],
+                  "default": "The current channel"
+                }
+              ],
+              "behavior": "Runs the message through every AutoMod rule and shows only you which rules would act and what they'd do. It also lists the rules that wouldn't, grouped by reason: no match, needs more than one message, skips this member or channel, or turned off. Nobody is punished."
+            }
+          ],
+          "behavior": "AutoMod tools for admins.",
+          "notes": [
+            "Needs the real Manage Server permission.",
+            "Rules that count over time, like spam and repeats, aren't tried since they need more than one message."
+          ]
+        },
+        {
+          "name": "security",
+          "category": "admin",
+          "type": "slash",
+          "description": "Scan the server for security problems",
+          "memberPermissions": "ManageGuild",
+          "memberPermissionsLabel": "Manage Server",
+          "staffAction": null,
+          "cooldownSeconds": null,
+          "helpCategory": "Server",
+          "options": [],
+          "subcommandGroups": [],
+          "subcommands": [],
+          "behavior": "Scans the server's setup and shows only you a security score out of 100, with critical issues, warnings and the things that are already good. It has Rescan and Open Settings buttons, plus one-click fixes (such as Fix @everyone, Fix Channels, Raise Verification, Filter Media and Mentions Only) when they apply and you're able to use them.",
+          "notes": [
+            "Needs the real Manage Server permission."
+          ]
+        },
+        {
+          "name": "settings",
+          "category": "admin",
+          "type": "slash",
+          "description": "Open the server settings",
+          "memberPermissions": "ManageGuild",
+          "memberPermissionsLabel": "Manage Server",
+          "staffAction": null,
+          "cooldownSeconds": null,
+          "helpCategory": "Server",
+          "options": [
+            {
+              "name": "visibility",
+              "type": "string",
+              "required": false,
+              "description": "Who can see the panel",
+              "choices": [
+                {
+                  "name": "Only me (default)",
+                  "value": "hidden"
+                },
+                {
+                  "name": "Everyone",
+                  "value": "public"
+                }
+              ],
+              "default": "hidden"
+            }
+          ],
+          "subcommandGroups": [],
+          "subcommands": [],
+          "behavior": "Opens Guard's interactive settings panel, where every feature is set up. It's grouped into Protection, Moderation, Logging and Server, and has a quick setup. Only you see it unless visibility is Everyone.",
+          "notes": [
+            "Needs the real Manage Server permission."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "general",
+      "title": "General",
+      "commands": [
+        {
+          "name": "help",
+          "category": "general",
+          "type": "slash",
+          "description": "What Guard does and the commands you can use",
+          "memberPermissions": null,
+          "memberPermissionsLabel": null,
+          "staffAction": null,
+          "cooldownSeconds": null,
+          "helpCategory": "Server",
+          "options": [
+            {
+              "name": "visibility",
+              "type": "string",
+              "required": false,
+              "description": "Who can see it",
+              "choices": [
+                {
+                  "name": "Only me",
+                  "value": "hidden"
+                },
+                {
+                  "name": "Everyone",
+                  "value": "public"
+                }
+              ],
+              "default": "hidden"
+            }
+          ],
+          "subcommandGroups": [],
+          "subcommands": [],
+          "behavior": "Shows an overview of Guard with a menu to browse each category's features and commands (Protection, Moderation, Logging, Server). It also has Add Guard, Support Server and Open Settings buttons. Only you see it unless visibility is Everyone.",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context Menu",
+      "commands": [
+        {
+          "name": "Report Message",
+          "category": "context",
+          "type": "context-message",
+          "description": null,
+          "memberPermissions": null,
+          "memberPermissionsLabel": null,
+          "staffAction": null,
+          "cooldownSeconds": null,
+          "helpCategory": "Moderation",
+          "options": [],
+          "subcommandGroups": [],
+          "subcommands": [],
+          "behavior": "Right-click a message and pick Apps > Report Message to open a form with an optional 'What's wrong?' field (up to 500 characters, only mods see it). The report goes to the server's report channel with the message and buttons for mods to Delete, Timeout, Kick, Ban or Dismiss.",
+          "notes": [
+            "Only works when Reports is turned on and has a channel. Otherwise members are told to contact a mod directly.",
+            "You can't report yourself or Guard. Each member can send up to 5 reports per 10 minutes, and more reports of the same message are added to the open report.",
+            "If the server turned it on, reporters get a DM once a mod handles their report."
+          ]
+        },
+        {
+          "name": "Report User",
+          "category": "context",
+          "type": "context-user",
+          "description": null,
+          "memberPermissions": null,
+          "memberPermissionsLabel": null,
+          "staffAction": null,
+          "cooldownSeconds": null,
+          "helpCategory": "Moderation",
+          "options": [],
+          "subcommandGroups": [],
+          "subcommands": [],
+          "behavior": "Right-click a member and pick Apps > Report User to open a form with a required 'What's wrong?' field (up to 500 characters, only mods see it). The report goes to the server's report channel with buttons for mods to Timeout, Kick, Ban or Dismiss.",
+          "notes": [
+            "Only works when Reports is turned on and has a channel. Otherwise members are told to contact a mod directly.",
+            "You can't report yourself or Guard. Each member can send up to 5 reports per 10 minutes, and more reports of the same member are added to the open report.",
+            "If the server turned it on, reporters get a DM once a mod handles their report."
+          ]
+        }
+      ]
+    }
+  ]
+}

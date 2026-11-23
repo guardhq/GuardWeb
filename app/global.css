@@ -1,0 +1,279 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+
+/*
+ * Guard's palette, taken from the logo and the emoji set:
+ * - the logo tile's four blurples, the shield's lavender face and its dark indigo quarters;
+ * - the emoji set's accents: red, orange, yellow, green.
+ */
+@theme {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, monospace;
+
+  --color-tile-1: #3c45d1;
+  --color-tile-2: #5b5ed8;
+  --color-tile-3: #6468da;
+  --color-tile-4: #4a48d3;
+  --color-shield: #c3c9ff;
+  --color-shield-dark: #2f37ae;
+  --color-night: #0b0c22;
+
+  --color-g-red: #fe3d50;
+  --color-g-orange: #fe6649;
+  --color-g-yellow: #fdab5f;
+  --color-g-green: #00df99;
+  --color-g-blurple: #5865f2;
+
+  /* Discord's dark theme, for the message mock-ups */
+  --color-dc-bg: #1c1d22;
+  --color-dc-side: #16171b;
+  --color-dc-card: #24252b;
+  --color-dc-line: #2e3038;
+  --color-dc-text: #dbdee1;
+  --color-dc-muted: #949ba4;
+  --color-dc-button: #3a3c44;
+  --color-dc-link: #00a8fc;
+
+  --animate-float: float 7s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-14px) rotate(1deg); }
+  }
+}
+
+/* The site is dark only (forced in app/layout.tsx), so these replace Fumadocs' dark neutrals */
+.dark {
+  --color-fd-background: #101016;
+  --color-fd-foreground: #ededf7;
+  --color-fd-muted: #1a1a24;
+  --color-fd-muted-foreground: #9596ab;
+  --color-fd-popover: #16161e;
+  --color-fd-popover-foreground: #ededf7;
+  --color-fd-card: #16161e;
+  --color-fd-card-foreground: #ededf7;
+  --color-fd-border: #262634;
+  --color-fd-primary: #8d93f7;
+  --color-fd-primary-foreground: #101016;
+  --color-fd-secondary: #1e1e2b;
+  --color-fd-secondary-foreground: #ededf7;
+  --color-fd-accent: #22233a;
+  --color-fd-accent-foreground: #c3c9ff;
+  --color-fd-ring: #8d93f7;
+}
+
+html {
+  scrollbar-gutter: stable;
+  /* Anchors land below the fixed header */
+  scroll-padding-top: 6rem;
+}
+
+html > body[data-scroll-locked] {
+  margin-right: 0px !important;
+  --removed-body-scroll-bar-size: 0px !important;
+}
+
+::selection {
+  background: var(--color-tile-2);
+  color: #fff;
+}
+
+/* Things you click or look at aren't text to copy: logos, icons, buttons, the navbar and decorations */
+img, svg, button, .key, header nav, [aria-hidden='true'], #nd-sidebar, #nd-nav {
+  user-select: none;
+  -webkit-user-select: none;
+}
+img {
+  -webkit-user-drag: none;
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(rgb(255 255 255 / 0.14) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .dot-grid-ink {
+    background-image: radial-gradient(color-mix(in oklab, var(--color-fd-foreground) 12%, transparent) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Guard's buttons: flat, soft-cornered like Discord's own, with a glow that follows the color */
+  .key {
+    --k: var(--color-tile-1);
+    --k-glow: rgb(60 69 209 / 0.45);
+    --k-text: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.3rem;
+    border-radius: 14px;
+    background: var(--k);
+    color: var(--k-text);
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 10px 24px -10px var(--k-glow);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+  .key:hover {
+    transform: translateY(-2px);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 16px 30px -10px var(--k-glow);
+  }
+  .key:active {
+    transform: translateY(0) scale(0.98);
+  }
+  .key:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+  .key-white { --k: #fff; --k-glow: rgb(10 12 80 / 0.5); --k-text: var(--color-tile-1); }
+  .key-glass { --k: rgb(255 255 255 / 0.12); --k-glow: rgb(10 12 80 / 0.35); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28); backdrop-filter: blur(8px); }
+  .key-glass:hover { --k: rgb(255 255 255 / 0.2); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.45), 0 16px 30px -10px var(--k-glow); }
+  .key-sm { padding: 0.55rem 0.95rem; border-radius: 10px; font-size: 0.875rem; }
+
+  /* Cards that lift when you point at them */
+  .lift {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  }
+  .lift:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 40px -20px rgb(47 55 174 / 0.45);
+  }
+}
+
+/* Text on the policy pages and in FAQ answers */
+.legal section + section {
+  margin-top: 3.5rem;
+}
+.legal h2 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.legal p, .legal li {
+  color: var(--color-fd-muted-foreground);
+  line-height: 1.75;
+}
+.legal p, .legal ul {
+  margin-top: 1rem;
+}
+.legal ul {
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+}
+.legal li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+.legal li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--color-fd-primary);
+}
+:is(.legal, .faq-answer) :is(strong, b) {
+  color: var(--color-fd-foreground);
+  font-weight: 600;
+}
+:is(.legal, .faq-answer) a {
+  color: var(--color-fd-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:is(.legal, .faq-answer) code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 0.1em 0.4em;
+  border-radius: 6px;
+  background: var(--color-fd-muted);
+  color: var(--color-fd-foreground);
+}
+
+/* Guide sidebar: room between the groups, and between a group and its pages */
+#nd-sidebar :is(div[data-open], div[data-closed]) {
+  margin-top: 0.75rem;
+}
+#nd-sidebar :is(div[data-open], div[data-closed]) > button {
+  font-weight: 600;
+  color: var(--color-fd-foreground);
+}
+/* A group's pages line up with the group's title text. The active page's box spans the full width, and its line sits
+   under the group's icon, on the track below */
+#nd-sidebar :is(div[data-open], div[data-closed]) > div > a {
+  margin-top: 0.15rem;
+  /* !important: Fumadocs sets this padding inline */
+  padding-inline-start: 2rem !important;
+}
+#nd-sidebar :is(div[data-open], div[data-closed]) > div > a::before {
+  inset-inline-start: 1rem;
+  width: 2px;
+  border-radius: 2px;
+}
+/* A faint track down a group's pages, which the active page's line sits on */
+#nd-sidebar :is(div[data-open], div[data-closed]) > div {
+  position: relative;
+}
+#nd-sidebar :is(div[data-open], div[data-closed]) > div::before {
+  content: '';
+  position: absolute;
+  inset-block: 0.35rem 0;
+  inset-inline-start: 1rem;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--color-fd-border);
+}
+#nd-sidebar :is(div[data-open], div[data-closed]) > div > a:first-child {
+  margin-top: 0.35rem;
+}
+
+/* Guard's scrollbar: a blurple thumb on the dark page. Chrome and Safari use the ::-webkit rules, Firefox the standard one */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: #646ce4 var(--color-fd-background);
+  }
+}
+::-webkit-scrollbar {
+  width: 15px;
+  height: 15px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-fd-background);
+}
+::-webkit-scrollbar-thumb {
+  background: #646ce4;
+  border: 3px solid var(--color-fd-background);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8d93f7;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

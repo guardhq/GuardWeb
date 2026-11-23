@@ -1,0 +1,36 @@
+---
+title: Staff & Accountability
+description: Moderator and Helper tiers, hourly limits and mod stats.
+---
+
+## Staff levels
+
+Set your staff in `/settings` → Moderation → **Moderation** → **Staff**.
+
+| Tier | Can do by default |
+| --- | --- |
+| **Moderator roles** | Everything |
+| **Helper roles** | Look up, warn, mute and delete messages |
+
+Each tier has its own list of allowed actions: **look up**, **warn**, **mute**, **kick**, **ban**, **delete messages**,
+**server-wide purge**, **lock channels**, **give roles** and **raid mode**.
+
+The matching Discord permission always works too: someone with **Ban Members** can always `/ban`.
+
+Both tiers count as staff for [screening](/guide/protection/gatekeeper) (impersonation), the
+[honeypot](/guide/protection/honeypot) (**Ignore Mods**) and [verification](/guide/protection/verification).
+
+## Hourly limits
+
+**Hourly Limit** (Bans & Kicks per Hour) caps what each staff member can do through Guard, over a sliding hour. It
+stops a compromised or rogue moderator from emptying the server.
+
+- The owner and admins aren't limited.
+- The owner is DMed when someone reaches the cap.
+- Only bans and kicks that actually happen count.
+- Raid mode's buttons act only on the raid's joiners and aren't counted.
+
+## Mod stats
+
+`/modstats` (Manage Server) shows what each staff member did over **7**, **30** or **90** days, or all time. Actions
+made in Discord directly count too, and Guard's own actions are listed separately.

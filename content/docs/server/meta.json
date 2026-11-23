@@ -1,0 +1,1 @@
+{ "title": "Server", "icon": "Server", "pages": ["security-scan", "backups"] }

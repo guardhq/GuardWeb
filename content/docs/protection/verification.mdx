@@ -1,0 +1,46 @@
+---
+title: Verification
+description: A captcha drawn by Guard, right inside Discord.
+---
+
+Open it from `/settings` → Protection → **Verification**.
+
+## Modes
+
+| Mode | How it works |
+| --- | --- |
+| **Verified role** (recommended) | Members get a role once they verify, and your channels are only visible with it. If anything goes wrong, nobody gets in: it fails closed |
+| **Unverified role** | Members get a role when they join, which is taken away once they verify. **Hide Channels** sets up the permissions for you |
+
+## The challenge
+
+Guard posts a **Verify message** in the channel you pick (**Post Message**). Members press it and get either:
+
+- a **captcha**: a 5-character image Guard draws itself, using an alphabet without look-alike characters
+- a **button**, for servers that just want a click
+
+**Answers are protected:**
+
+- each code allows one answer
+- five wrong answers in a row pause the member for 10 minutes
+- codes are rate-limited per member and per server
+
+## Who gets what
+
+- Members who joined **before** verification was first turned on pass with one click.
+- **During a raid**, everyone else gets the captcha, and raiders always do.
+- Members in Discord's Rules Screening are held until they accept the rules.
+
+## Time limit
+
+**Time to Verify** and **Then** remove members who didn't verify in time. Guard never does this while verifying is
+impossible (no verify message, or roles out of its reach), and never to members it can't remove.
+
+## Reliability
+
+Everyone waiting has a record in the database, so a restart or a missed Discord event never lets them through.
+
+## By hand
+
+`/verify member` lets moderators verify someone themselves. In unverified-role mode, **Release Everyone** takes the
+unverified roles from every member who has them.
