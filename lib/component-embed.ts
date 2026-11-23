@@ -43,15 +43,6 @@ export function componentEmbed(path: string) {
         ],
         accessory: logo(),
       },
-      {
-        type: 12,
-        items: [
-          { media: { url: url('/media/guard-automod.png') }, description: 'AutoMod and the honeypot' },
-          { media: { url: url('/media/guard-raids.png') }, description: 'Anti-raid and verification' },
-          { media: { url: url('/media/guard-antinuke.png') }, description: 'Anti-nuke' },
-          { media: { url: url('/media/guard-settings.png') }, description: 'The settings panel' },
-        ],
-      },
       text('AutoMod · Honeypot · Anti-Raid · Anti-Nuke · Verification · Cases · Audit logs'),
       separator(),
       buttons(),
