@@ -3,10 +3,10 @@
 Guard's landing page, guide, and privacy and terms pages. Next.js 16, Fumadocs, Tailwind 4 and Motion. Dark only.
 
 ```bash
-yarn install
+pnpm install
 cp .env.example .env.local    # the site URL, invite, support and GitHub links
-yarn dev                      # http://localhost:3000
-yarn build                    # production build, also checks types
+pnpm dev                      # http://localhost:3000
+pnpm build                    # production build, also checks types
 ```
 
 Set `NEXT_PUBLIC_SITE_URL` in production. Link previews, the sitemap and canonical links are built from it.
@@ -27,7 +27,7 @@ Set `NEXT_PUBLIC_SITE_URL` in production. Link previews, the sitemap and canonic
 
 - Each page is an `.mdx` file in `content/docs/`, ordered by the `meta.json` in its folder.
 - The pages in `content/docs/commands/` are generated. When the bot's commands change, update `data/commands.json`
-  and run `yarn generate:commands`.
+  and run `pnpm generate:commands`.
 - Write in plain English: short sentences, no semicolons.
 
 ## Links and previews
