@@ -234,7 +234,7 @@ function HoneypotStory() {
 
           <Facts className="mt-10" items={[
               { tile: 'Shield', text: 'Bots, admins, bypass roles and (if you like) staff are never caught.' },
-              { tile: 'HackedRed', text: 'The same message with a link in several channels at once counts too.' },
+              { tile: 'ScamRed', text: 'The same message with a link in several channels at once counts too.' },
               { tile: 'Softban', text: 'Soft-banned by default, so they can rejoin. Caught again within a day? Banned.' },
               { tile: 'Network', text: 'Share catches with the Guard Network, and other servers block the same scam.' },
           ]} />
@@ -246,7 +246,7 @@ function HoneypotStory() {
               <div className="py-2">
                 <Message time="Today at 14:02">
                   <Embed color={RED} title="Honeypot · Hacked Account Caught">
-                    <Line emoji="HackedRed" label="Member"><Mention>@nelly</Mention> · nelly</Line>
+                    <Line emoji="ScamRed" label="Member"><Mention>@nelly</Mention> · nelly</Line>
                     <Line emoji="Id" label="ID"><code className="rounded bg-dc-side px-1 font-mono text-[12px]">902117348656873472</code></Line>
                     <Line emoji="Calendar" label="Account Created">4 years ago</Line>
                     <Line emoji="JoinGreen" label="Joined">8 months ago</Line>
