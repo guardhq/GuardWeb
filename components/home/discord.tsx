@@ -1,10 +1,5 @@
-/* eslint-disable @next/next/no-img-element -- emoji are tiny, pre-sized PNGs shown inline like Discord does */
+/* eslint-disable @next/next/no-img-element -- tiny inline emoji, like Discord shows them */
 import type { ReactNode } from 'react';
-
-/**
- * Small pieces for drawing Discord messages the way Guard sends them. They always use Discord's dark theme, so they
- * look the same on the light and dark site.
- */
 
 export function Emoji({ name, className = '' }: { name: string; className?: string }) {
   return (
@@ -18,7 +13,6 @@ export function Emoji({ name, className = '' }: { name: string; className?: stri
   );
 }
 
-/** A labelled line in an embed: `<emoji> **Label:** value` */
 export function Line({ emoji, label, children }: { emoji: string; label: string; children: ReactNode }) {
   return (
     <p className="flex gap-1.5">
@@ -53,7 +47,6 @@ export function Window({ title, topic, children, className = '' }: { title?: str
   );
 }
 
-/** A message from Guard, or from a member when `author` is given */
 export function Message({
   author,
   color = '#dbdee1',
@@ -96,7 +89,6 @@ export function Message({
   );
 }
 
-/** A classic embed, with a colored bar on the left */
 export function Embed({ color, title, children }: { color: string; title?: string; children: ReactNode }) {
   return (
     <div className="max-w-[520px] rounded-[4px] border-l-4 bg-dc-card px-3.5 py-3" style={{ borderLeftColor: color }}>
@@ -106,7 +98,6 @@ export function Embed({ color, title, children }: { color: string; title?: strin
   );
 }
 
-/** A Components V2 container: Guard's panels, warnings and alerts */
 export function Container({ accent, children }: { accent?: string; children: ReactNode }) {
   return (
     <div

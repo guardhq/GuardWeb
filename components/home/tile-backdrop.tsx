@@ -1,4 +1,3 @@
-/** The logo tile's four blurples, as a backdrop: a big main area with lighter patches in two corners */
 export function TileBackdrop({ className = '' }: { className?: string }) {
   return (
     <div aria-hidden="true" className={`absolute inset-0 overflow-hidden bg-tile-1 ${className}`}>

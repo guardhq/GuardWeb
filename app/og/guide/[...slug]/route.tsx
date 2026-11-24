@@ -10,7 +10,6 @@ export async function GET(_req: Request, { params }: RouteContext<'/og/guide/[..
   const page = source.getPage(slug.slice(0, -1));
   if (!page) notFound();
 
-  // The section the page sits in, like "Guide · Protection"
   const section = page.slugs.length > 1 ? page.slugs[0].replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) : null;
   return guardOgImage({ kicker: section ? `Guide · ${section}` : 'Guide', title: page.data.title, description: page.data.description });
 }

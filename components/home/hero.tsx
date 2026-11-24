@@ -80,7 +80,6 @@ export function Hero({ invite }: { invite: string | null }) {
   );
 }
 
-/** A raid alert as your mods would see it, peeking up from the bottom of the hero. Hidden on phones */
 function Preview() {
   const reduce = useReducedMotion();
   return (

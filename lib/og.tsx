@@ -8,10 +8,7 @@ export const OG_SIZE = { width: 1200, height: 630 };
 type Font = { name: string; data: ArrayBuffer; weight: 400 | 600 | 800; style: 'normal' };
 let fonts: Promise<Font[]> | null = null;
 
-/**
- * Poppins and Inter from Google Fonts, the site's own fonts. Images are made at build time, so this runs once.
- * shortcut: without network the images fall back to the built-in font, upgrade by vendoring the .ttf files
- */
+// shortcut: without network the images fall back to the built-in font, upgrade by vendoring the .ttf files
 function loadFonts() {
   const load = async (family: string, weight: Font['weight']): Promise<Font | null> => {
     try {
@@ -27,7 +24,6 @@ function loadFonts() {
   return fonts;
 }
 
-/** Guard's link preview card: the logo tile's blurples, the logo, a kicker, the title and a line of description */
 export async function guardOgImage({ kicker, title, description }: { kicker: string; title: string; description?: string }) {
   const [logo, loaded] = await Promise.all([readFile(path.join(process.cwd(), 'public/brand/logo-tile.png')), loadFonts()]);
   const host = new URL(siteUrl).host;

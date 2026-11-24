@@ -5,7 +5,6 @@ import { motion, useReducedMotion } from 'motion/react';
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Fades and rises into place the first time it scrolls into view */
 export function Reveal({ children, delay = 0, y = 28, className }: { children: ReactNode; delay?: number; y?: number; className?: string }) {
   const reduce = useReducedMotion();
   return (
@@ -21,7 +20,6 @@ export function Reveal({ children, delay = 0, y = 28, className }: { children: R
   );
 }
 
-/** A list whose children (use `<RevealItem>`) arrive one after another */
 export function RevealList({ children, className, stagger = 0.07 }: { children: ReactNode; className?: string; stagger?: number }) {
   const reduce = useReducedMotion();
   return (
@@ -48,7 +46,6 @@ export function RevealItem({ children, className }: { children: ReactNode; class
   );
 }
 
-/** A headline whose lines slide up out of a mask */
 export function MaskLines({ lines, className, delay = 0 }: { lines: ReactNode[]; className?: string; delay?: number }) {
   const reduce = useReducedMotion();
   return (

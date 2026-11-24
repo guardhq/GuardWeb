@@ -1,6 +1,5 @@
 import { componentEmbed } from '@/lib/component-embed';
 
-/** The Component Embed JSON for one page, linked from that page's <head> (see lib/component-embed.ts) */
 export function GET(request: Request) {
   const path = new URL(request.url).searchParams.get('path') ?? '/';
   const embed = componentEmbed(path);

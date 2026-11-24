@@ -1,10 +1,8 @@
-/** Smooth scrolling to a section, used by ScrollLink and SmoothScroll. Stops if you scroll yourself */
 
 const SCROLL_OFFSET = 92;
 
 export const PENDING_SCROLL_KEY = 'guard:pending-scroll';
 
-/** easeInOutCubic */
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 const prefersReducedMotion = () =>

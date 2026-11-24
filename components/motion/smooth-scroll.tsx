@@ -4,7 +4,6 @@ import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 import { PENDING_SCROLL_KEY, smoothScrollTo } from '@/lib/scroll';
 
-/** Eases in-page `#` links to their section without putting the hash in the URL, and finishes a scroll started on another page */
 export function SmoothScroll() {
   const pathname = usePathname();
 

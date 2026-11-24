@@ -24,10 +24,8 @@ import {
 } from '@/components/home/discord';
 import { appDescription, appName, links, siteUrl } from '@/lib/shared';
 
-/** Guard's log colors (`logColors` in the bot) */
 const RED = '#f26f6f';
 
-/** One of Guard's emoji tiles, as an app-icon-like square */
 function Tile({ name, size = 40, className = '' }: { name: string; size?: number; className?: string }) {
   return (
     <Image
@@ -41,7 +39,6 @@ function Tile({ name, size = 40, className = '' }: { name: string; size?: number
   );
 }
 
-/** Tells search engines what Guard is: a Discord app, and the site it lives on */
 const JSON_LD = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -108,10 +105,6 @@ function FaqSection() {
   );
 }
 
-/* ------------------------------------------------------------------------------------------------------------------ */
-
-/* ------------------------------------------------------------------------------------------------------------------ */
-
 function SectionHead({ kicker, tile, title, lead, className = '' }: { kicker: string; tile: string; title: ReactNode; lead?: ReactNode; className?: string }) {
   return (
     <Reveal className={`max-w-2xl ${className}`}>
@@ -140,7 +133,6 @@ function Frame({ step, label, note, children, className = '' }: { step: number; 
   );
 }
 
-
 function Facts({ items, className = '' }: { items: { tile: string; text: ReactNode }[]; className?: string }) {
   return (
     <RevealList className={`grid gap-3 sm:grid-cols-2 ${className}`} stagger={0.06}>
@@ -157,7 +149,6 @@ function Facts({ items, className = '' }: { items: { tile: string; text: ReactNo
   );
 }
 
-/** A faint blob behind a section, so the dark page isn't one flat color. Keep these few and dim */
 function Glow({ className }: { className: string }) {
   return <div aria-hidden className={`pointer-events-none absolute -z-10 rounded-full blur-[120px] ${className}`} />;
 }
@@ -296,8 +287,6 @@ function HoneypotStory() {
     </section>
   );
 }
-
-/* ------------------------------------------------------------------------------------------------------------------ */
 
 const QUARTERS = [
   {
@@ -480,8 +469,6 @@ function Quarters() {
   );
 }
 
-/* ------------------------------------------------------------------------------------------------------------------ */
-
 const TRIGGERS = [
   'Message Spam', 'Repeated Messages', 'Spam Across Channels', 'Mass Mentions', 'Emoji Spam', 'Sticker Spam', 'Thread Spam',
   'Voice Hopping', 'Soundboard Spam', 'Blocked Words', 'Excessive Caps', 'Walls of Text', 'Zalgo Text', 'Copypastas', 'Polls',
@@ -589,8 +576,6 @@ function OnlyYou() {
   );
 }
 
-/* ------------------------------------------------------------------------------------------------------------------ */
-
 const TOOLS = [
   { tile: 'CaseFile', title: 'Cases', text: 'Every action is a numbered case. Search it, edit it, export it to CSV.' },
   { tile: 'Flag', title: 'Reports', text: 'Right-click, Report. Your mods get it with action buttons attached.' },
@@ -632,8 +617,6 @@ function StaffTools() {
     </section>
   );
 }
-
-/* ------------------------------------------------------------------------------------------------------------------ */
 
 const CATEGORIES = [
   { emoji: 'Shield', name: 'Protection', sub: 'AutoMod · Honeypot · Gatekeeper · Anti-Raid · Verification · Anti-Nuke' },
@@ -694,4 +677,3 @@ function SettingsPanel() {
   );
 }
 
-/* ------------------------------------------------------------------------------------------------------------------ */

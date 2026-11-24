@@ -3,7 +3,6 @@
 import { usePathname, useRouter } from 'next/navigation';
 import { PENDING_SCROLL_KEY, smoothScrollTo } from '@/lib/scroll';
 
-/** A link to a section of the home page: scrolls there smoothly, from any page, and keeps the URL clean */
 export function ScrollLink({ to, children, className, onNavigate }: { to: string; children: React.ReactNode; className?: string; onNavigate?: () => void }) {
   const pathname = usePathname();
   const router = useRouter();

@@ -1,11 +1,3 @@
-/**
- * Turns `data/commands.json` (the bot's command reference) into the MDX pages in `content/docs/commands/`.
- * The pages are generated so they're plain MDX: indexed by search and served to LLMs like every other page.
- *
- *   yarn generate:commands
- *
- * Every command must be listed in a page below; the script fails on any it doesn't know, so none go missing.
- */
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -73,7 +65,6 @@ if (missing.length || unknown.length) {
   throw new Error(`Update PAGES in scripts/generate-commands.mjs. Not on a page: ${missing.join(', ') || 'none'}. Not in commands.json: ${unknown.join(', ') || 'none'}`);
 }
 
-/** Escapes text for MDX, leaving `inline code` as it is */
 function text(value) {
   return String(value ?? '')
     .split(/(`[^`]*`)/)
@@ -83,10 +74,8 @@ function text(value) {
     .join('');
 }
 
-/** Ends a sentence that doesn't end with punctuation yet */
 const sentence = (value) => (value && !/[.!?)]$/.test(value.trim()) ? `${value.trim()}.` : value);
 
-/** Same as `text`, for a table cell */
 const cell = (value) => text(value).replace(/\|/g, '\\|').replace(/\n+/g, ' ');
 
 const slashName = (command, sub) => (command.type === 'slash' ? `/${command.name}${sub ? ` ${sub.name}` : ''}` : command.name);

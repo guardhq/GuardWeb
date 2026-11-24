@@ -16,9 +16,6 @@ const NAV: { label: string; href?: string; scrollTo?: string }[] = [
   { label: 'FAQ', scrollTo: 'faq' },
 ];
 
-/**
- * A full-width bar: clear over the hero, then a blurred night strip that shrinks a little
- */
 export function SiteHeader({ invite, support }: { invite: string | null; support: string | null }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -89,7 +86,6 @@ export function SiteHeader({ invite, support }: { invite: string | null; support
           </button>
         </div>
       </nav>
-
 
       <AnimatePresence initial={false}>
         {open && (

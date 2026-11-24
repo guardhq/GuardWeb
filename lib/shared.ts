@@ -7,13 +7,9 @@ export const docsRoute = '/guide';
 export const docsImageRoute = '/og/guide';
 export const docsContentRoute = '/llms.mdx/guide';
 
-/**
- * Public links. Set them in `.env.local` (see `.env.example`); links that aren't set are hidden
- */
 const clientId = process.env.NEXT_PUBLIC_DISCORD_CLIENT_ID;
 
 export const links = {
-  /** Defaults to Administrator (8), what anti-nuke needs. Server owners can untick it on Discord's invite screen */
   invite: clientId
     ? `https://discord.com/oauth2/authorize?client_id=${clientId}&permissions=${process.env.NEXT_PUBLIC_INVITE_PERMISSIONS || 8}&integration_type=0&scope=bot+applications.commands`
     : null,

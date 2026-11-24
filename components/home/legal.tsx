@@ -10,7 +10,6 @@ interface LegalSection {
   body: ReactNode;
 }
 
-/** A policy page: a blurple banner, a contents list that stays in view, and the sections */
 export function LegalPage({ path, title, updated, intro, sections }: { path: string; title: string; updated: string; intro: ReactNode; sections: LegalSection[] }) {
   return (
     <>

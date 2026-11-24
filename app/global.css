@@ -2,11 +2,6 @@
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
 
-/*
- * Guard's palette, taken from the logo and the emoji set:
- * - the logo tile's four blurples, the shield's lavender face and its dark indigo quarters;
- * - the emoji set's accents: red, orange, yellow, green.
- */
 @theme {
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, sans-serif;
@@ -26,7 +21,6 @@
   --color-g-green: #00df99;
   --color-g-blurple: #5865f2;
 
-  /* Discord's dark theme, for the message mock-ups */
   --color-dc-bg: #1c1d22;
   --color-dc-side: #16171b;
   --color-dc-card: #24252b;
@@ -44,7 +38,6 @@
   }
 }
 
-/* The site is dark only (forced in app/layout.tsx), so these replace Fumadocs' dark neutrals */
 .dark {
   --color-fd-background: #101016;
   --color-fd-foreground: #ededf7;
@@ -66,7 +59,6 @@
 
 html {
   scrollbar-gutter: stable;
-  /* Anchors land below the fixed header */
   scroll-padding-top: 6rem;
 }
 
@@ -80,7 +72,6 @@ html > body[data-scroll-locked] {
   color: #fff;
 }
 
-/* Things you click or look at aren't text to copy: logos, icons, buttons, the navbar and decorations */
 img, svg, button, .key, header nav, [aria-hidden='true'], #nd-sidebar, #nd-nav {
   user-select: none;
   -webkit-user-select: none;
@@ -106,7 +97,6 @@ img {
     background-size: 24px 24px;
   }
 
-  /* Guard's buttons: flat, soft-cornered like Discord's own, with a glow that follows the color */
   .key {
     --k: var(--color-tile-1);
     --k-glow: rgb(60 69 209 / 0.45);
@@ -142,7 +132,6 @@ img {
   .key-glass:hover { --k: rgb(255 255 255 / 0.2); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.45), 0 16px 30px -10px var(--k-glow); }
   .key-sm { padding: 0.55rem 0.95rem; border-radius: 10px; font-size: 0.875rem; }
 
-  /* Cards that lift when you point at them */
   .lift {
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
   }
@@ -152,7 +141,6 @@ img {
   }
 }
 
-/* Text on the policy pages and in FAQ answers */
 .legal section + section {
   margin-top: 3.5rem;
 }
@@ -207,7 +195,6 @@ img {
   color: var(--color-fd-foreground);
 }
 
-/* Guide sidebar: room between the groups, and between a group and its pages */
 #nd-sidebar :is(div[data-open], div[data-closed]) {
   margin-top: 0.75rem;
 }
@@ -215,8 +202,6 @@ img {
   font-weight: 600;
   color: var(--color-fd-foreground);
 }
-/* A group's pages line up with the group's title text. The active page's box spans the full width, and its line sits
-   under the group's icon, on the track below */
 #nd-sidebar :is(div[data-open], div[data-closed]) > div > a {
   margin-top: 0.15rem;
   /* !important: Fumadocs sets this padding inline */
@@ -227,7 +212,6 @@ img {
   width: 2px;
   border-radius: 2px;
 }
-/* A faint track down a group's pages, which the active page's line sits on */
 #nd-sidebar :is(div[data-open], div[data-closed]) > div {
   position: relative;
 }
@@ -244,7 +228,6 @@ img {
   margin-top: 0.35rem;
 }
 
-/* Guard's scrollbar: a blurple thumb on the dark page. Chrome and Safari use the ::-webkit rules, Firefox the standard one */
 @supports not selector(::-webkit-scrollbar) {
   html {
     scrollbar-color: #646ce4 var(--color-fd-background);

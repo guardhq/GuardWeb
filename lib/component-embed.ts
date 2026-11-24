@@ -1,12 +1,6 @@
 import { source } from '@/lib/source';
 import { appName, links, siteUrl } from '@/lib/shared';
 
-/**
- * Discord's Component Embeds: when a link to the site is posted in Discord, it shows this Components V2 card instead of
- * the plain preview (the Open Graph tags stay as the fallback). https://docs.discord.com/developers/link-previews/component-embeds
- * Limits: one top-level Container, link buttons only, at most 40 components and 3,000 bytes.
- */
-
 const ACCENT = 0x3c45d1;
 const url = (path: string) => new URL(path, siteUrl).toString();
 
@@ -17,7 +11,6 @@ const separator = (spacing: 1 | 2 = 1): Component => ({ type: 14, spacing });
 const linkButton = (label: string, href: string): Component => ({ type: 2, style: 5, label, url: href });
 const logo = (): Component => ({ type: 11, media: { url: url('/brand/logo-tile.png') } });
 
-/** The buttons every card ends with: add the bot, read the guide, get help */
 function buttons(first?: Component): Component {
   const row = [
     ...(first ? [first] : []),
@@ -32,7 +25,6 @@ function card(components: Component[]) {
   return { component: { type: 17, accent_color: ACCENT, components } };
 }
 
-/** The card for a page of the site, or null when the page has none */
 export function componentEmbed(path: string) {
   if (path === '/') {
     return card([
@@ -80,7 +72,6 @@ export function componentEmbed(path: string) {
   ]);
 }
 
-/** Where Discord fetches a page's card from: an absolute URL on the site's own host */
 export function componentEmbedUrl(path: string) {
   return `${url('/embed')}?path=${encodeURIComponent(path)}`;
 }

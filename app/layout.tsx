@@ -6,7 +6,6 @@ import { SmoothScroll } from '@/components/motion/smooth-scroll';
 import './global.css';
 
 const body = Inter({ subsets: ['latin'], variable: '--font-body' });
-// Poppins' round geometry matches the logo's soft shield and the chunky emoji glyphs
 const display = Poppins({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--font-display-face' });
 const mono = Fira_Code({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-code' });
 
@@ -45,7 +44,6 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  // Also the color of the side bar on the preview Discord shows when someone posts a link to the site
   themeColor: '#3c45d1',
   colorScheme: 'dark',
 };

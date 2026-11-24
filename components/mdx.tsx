@@ -8,7 +8,6 @@ export function getMDXComponents(components?: MDXComponents) {
     ...defaultMdxComponents,
     Step,
     Steps,
-    // Icons used in <Card icon={...}> on docs pages
     Gavel,
     LifeBuoy,
     Rocket,
