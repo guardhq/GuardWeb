@@ -82,7 +82,13 @@ export function SiteFooter() {
         <div className="my-10 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
 
         <div className="flex flex-col items-center justify-between gap-4 text-sm text-white/45 sm:flex-row">
-          <span>© {new Date().getFullYear()} Guard. Not affiliated with Discord.</span>
+          <span className="flex flex-col items-center gap-1 sm:items-start">
+            <span>© {new Date().getFullYear()} Guard. Not affiliated with Discord.</span>
+            <span className="flex items-center gap-1.5">
+              A project by
+              <a href="https://thedevs.in" target="_blank" rel="noreferrer" className="font-medium text-white/75 transition-colors hover:text-shield">TheDevs</a>
+            </span>
+          </span>
           <span className="flex items-center gap-1.5">
             Made with <Heart className="size-4 fill-g-red text-g-red" /> by
             <a href="https://github.com/aniket091" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 font-medium text-white/75 transition-colors hover:text-shield">
